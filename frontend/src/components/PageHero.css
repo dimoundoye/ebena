@@ -41,7 +41,6 @@
   margin-right: clamp(2rem, 5vw, 5rem);
   margin-bottom: 0.6rem;
   filter: drop-shadow(0 10px 18px rgba(138, 84, 18, 0.25));
-  animation: cowries-float 6s ease-in-out infinite;
 }
 
 @media (max-width: 860px) {

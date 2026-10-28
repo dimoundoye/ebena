@@ -101,37 +101,37 @@ export default function Home() {
         <Scene id="pourquoi">
           <Pourquoi />
         </Scene>
-        <Scene id="imaginaire" tone="sable" transition="balayage">
+        <Scene id="imaginaire" tone="sable" transition="fondu">
           <Imaginaire />
         </Scene>
-        <Scene id="en-chiffres" transition="zoom">
+        <Scene id="en-chiffres" transition="fondu">
           <Chiffres />
         </Scene>
-        <Scene id="carrefour" tone="ebene" transition="noir" className="scene--flush">
+        <Scene id="carrefour" tone="ebene" transition="fondu" className="scene--flush">
           <Carrefour />
         </Scene>
         <Scene id="pavillons" tone="sable" transition="porte">
           <Pavillons />
         </Scene>
-        <Scene id="scene" transition="rideau">
+        <Scene id="scene" transition="fondu">
           <SceneProjects />
         </Scene>
-        <Scene id="cour-royale" tone="bordeaux" transition="stores">
+        <Scene id="cour-royale" tone="bordeaux" transition="fondu">
           <CourRoyale />
         </Scene>
-        <Scene id="voyage" tone="sable" transition="poussee">
+        <Scene id="voyage" tone="sable" transition="fondu">
           <Voyage />
         </Scene>
-        <Scene id="leaders" tone="ebene" transition="noir">
+        <Scene id="leaders" tone="ebene" transition="fondu">
           <Leaders />
         </Scene>
-        <Scene id="benin" transition="drapeau">
+        <Scene id="benin" transition="fondu">
           <Benin />
         </Scene>
         <Scene id="parrain" tone="sable" transition="fondu">
           <Parrain />
         </Scene>
-        <Scene id="exposants" transition="balayage">
+        <Scene id="exposants" transition="fondu">
           <Exposer />
         </Scene>
         <Scene id="partenaires" tone="sable" transition="fondu">

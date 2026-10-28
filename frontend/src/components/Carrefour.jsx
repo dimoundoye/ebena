@@ -78,7 +78,7 @@ export default function Carrefour() {
         {COUNTRIES.map((item) => (item.honneur ? `${item.name} (pays invité d’honneur)` : item.name)).join(', ')}.
       </p>
 
-      <div className="s-carrefour__map build build--fade" onMouseLeave={() => setHovered(null)}>
+      <div className="s-carrefour__map build" onMouseLeave={() => setHovered(null)}>
         <svg className="s-carrefour__svg" viewBox={`${view.x} 0 ${view.width} ${HEIGHT}`} aria-hidden="true" focusable="false">
           <defs>
             <radialGradient id="carrefour-light">
@@ -128,8 +128,6 @@ export default function Carrefour() {
           ))}
 
           <g className="s-carrefour__hub" transform={`translate(${HUB[0].toFixed(1)} ${HUB[1].toFixed(1)})`}>
-            <circle className="s-carrefour__pulse" r="5" />
-            <circle className="s-carrefour__pulse s-carrefour__pulse--late" r="5" />
             <circle className="s-carrefour__hub-dot" r="4" />
           </g>
         </svg>

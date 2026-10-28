@@ -136,16 +136,16 @@ export default function Programme() {
         <Scene id="pavillons" tone="couloir" transition="fondu" className="scene--flush">
           <PavillonsCorridor />
         </Scene>
-        <Scene id="scene" transition="rideau">
+        <Scene id="scene" transition="fondu">
           <SceneProjects />
         </Scene>
-        <Scene id="cour-royale" tone="bordeaux" transition="stores">
+        <Scene id="cour-royale" tone="bordeaux" transition="fondu">
           <CourRoyale full />
         </Scene>
-        <Scene id="voyage" tone="sable" transition="poussee">
+        <Scene id="voyage" tone="sable" transition="fondu">
           <Voyage />
         </Scene>
-        <Scene id="leaders" tone="ebene" transition="noir">
+        <Scene id="leaders" tone="ebene" transition="fondu">
           <Methode />
         </Scene>
         <Scene id="rendez-vous" tone="soleil" transition="cercle">

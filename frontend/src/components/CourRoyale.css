@@ -48,10 +48,10 @@
 
 .s-cour__maison {
   max-width: 10rem;
-  font-size: 0.84rem;
+  font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.7;
-  letter-spacing: 0.28em;
+  letter-spacing: var(--tracking-label);
   text-align: center;
   text-transform: uppercase;
   color: var(--or-200);

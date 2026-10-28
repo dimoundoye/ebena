@@ -17,7 +17,7 @@
 
 .leaders-show__motto {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-size: var(--text-h4);
   font-weight: 500;
   color: var(--or-200);
 }
@@ -34,9 +34,9 @@
 
 .leaders-show__counter-label {
   font-family: var(--font-sans);
-  font-size: 0.81rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: rgba(245, 227, 198, 0.6);
 }
@@ -45,7 +45,7 @@
   display: block;
   height: 1em;
   overflow: hidden;
-  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-size: var(--text-figure);
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--or-300);
@@ -63,7 +63,7 @@
 }
 
 .leaders-show__total {
-  font-size: 1.2rem;
+  font-size: var(--text-body);
   color: rgba(245, 227, 198, 0.5);
 }
 
@@ -81,7 +81,7 @@
 }
 
 .leaders-show__name {
-  font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+  font-size: var(--text-h2);
   line-height: 1;
   color: var(--ivoire-100);
 }
@@ -97,15 +97,15 @@
 
 .leaders-show__role {
   max-width: 28rem;
-  font-size: 1.19rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: rgba(245, 227, 198, 0.82);
 }
 
 .leaders-show__pays {
-  font-size: 0.89rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-300);
 }

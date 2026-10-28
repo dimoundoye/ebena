@@ -1,38 +1,12 @@
 import { Link } from 'react-router-dom';
 import { CalendarDays, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACTS, EVENT, NAV, SOCIALS } from '../data/site.js';
-import Button from './Button.jsx';
-import NewsletterForm from './NewsletterForm.jsx';
-import { CowriePair } from './Cowrie.jsx';
 import './Footer.css';
 
 export default function Footer() {
   const socials = SOCIALS.filter((social) => social.url);
   return (
     <footer className="site-footer">
-      <div className="container site-footer__top">
-        <div className="site-footer__newsletter">
-          <p className="eyebrow">Newsletter</p>
-          <h2 className="h3">Ne manquez rien d’ÉBËNA</h2>
-          <p className="site-footer__text">
-            Programme, invités, ouverture des réservations : recevez les actualités du salon en avant-première.
-          </p>
-          <NewsletterForm source="footer" />
-        </div>
-
-        <div className="site-footer__rdv">
-          <CowriePair className="site-footer__cowries" />
-          <p className="site-footer__script script">Rendez-vous à Nantes</p>
-          <p className="site-footer__dates">{EVENT.dates}</p>
-          <p className="site-footer__venue">
-            {EVENT.venue} · {EVENT.city}
-          </p>
-          <Button to="/inscription" variant="gold">
-            Je m’inscris
-          </Button>
-        </div>
-      </div>
-
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <img src="/images/logo-ebena-sm.webp" alt="ÉBËNA" width="480" height="134" loading="lazy" />

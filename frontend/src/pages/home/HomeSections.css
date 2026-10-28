@@ -52,7 +52,7 @@
 }
 
 .s-pourquoi__paragraph {
-  font-size: clamp(1.21rem, 1.3vw, 1.35rem);
+  font-size: var(--text-lead);
   line-height: 1.8;
   color: var(--text-soft);
 }
@@ -70,9 +70,9 @@
 }
 
 .s-imaginaire__label {
-  font-size: 0.84rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 0.9rem;
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 5.2vw, 4.6rem);
+  font-size: var(--text-h2);
   font-weight: 500;
   line-height: 1.06;
   color: var(--ebene-900);
@@ -113,7 +113,7 @@
 
 .s-chiffres__phrase {
   max-width: 1120px;
-  font-size: clamp(1.9rem, 4.2vw, 3.7rem);
+  font-size: var(--text-h2);
   font-weight: 600;
   line-height: 1.95;
   text-wrap: balance;
@@ -150,9 +150,9 @@
 }
 
 .s-chiffres__signature {
-  font-size: 0.91rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -174,7 +174,7 @@
   max-width: 820px;
   margin: clamp(2.5rem, 5vw, 4rem) auto 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-size: var(--text-h4);
   font-weight: 500;
   line-height: 1.4;
   text-align: center;
@@ -252,7 +252,7 @@
 }
 
 .pav-story__digits {
-  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-size: var(--text-figure);
   color: transparent;
   -webkit-text-stroke: 1px var(--or-600);
 }
@@ -269,7 +269,7 @@
 }
 
 .pav-story__total {
-  font-size: 1.3rem;
+  font-size: var(--text-body);
   color: var(--text-muted);
 }
 
@@ -298,13 +298,13 @@
 }
 
 .pav-story__title {
-  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-size: var(--text-h3);
   line-height: 1.05;
 }
 
 .pav-story__excerpt {
   max-width: 34rem;
-  font-size: 1.19rem;
+  font-size: var(--text-body);
   line-height: 1.75;
   color: var(--text-soft);
 }
@@ -409,7 +409,7 @@
 
 .s-parrain__quote p {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  font-size: var(--text-h3);
   font-weight: 500;
   line-height: 1.15;
   color: var(--ebene-900);
@@ -418,7 +418,7 @@
 .s-parrain__name {
   margin-top: 0.3rem;
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: var(--text-h4);
   font-weight: 600;
   line-height: 1.1;
   color: var(--or-700);
@@ -427,14 +427,14 @@
 .s-parrain__role {
   max-width: 30rem;
   margin-top: -0.5rem;
-  font-size: 1.13rem;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--text-muted);
 }
 
 .s-parrain__about {
   max-width: 34rem;
-  font-size: 1.19rem;
+  font-size: var(--text-body);
   line-height: 1.75;
   color: var(--text-soft);
 }
@@ -507,10 +507,10 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 6px 14px -8px rgba(49, 21, 2, 0.45);
-  font-size: 0.99rem;
+  font-size: var(--text-label);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ebene-950);
 }
@@ -521,7 +521,7 @@
 
 .s-pack__price {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4vw, 3.1rem);
+  font-size: var(--text-figure);
   font-weight: 600;
   line-height: 1.05;
   font-variant-numeric: lining-nums;
@@ -535,9 +535,9 @@
 }
 
 .s-pack__surface {
-  font-size: 0.89rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -557,7 +557,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.7rem;
-  font-size: 1.09rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-soft);
 }
@@ -577,7 +577,7 @@
 .s-pack__accroche {
   margin-top: 0.6rem;
   font-family: var(--font-display);
-  font-size: 1.23rem;
+  font-size: var(--text-lead);
   font-weight: 500;
   line-height: 1.35;
   color: var(--ebene-800);
@@ -673,10 +673,10 @@
 }
 
 .s-rdv__where {
-  font-size: 0.94rem;
+  font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.6;
-  letter-spacing: 0.22em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ebene-800);
 }
@@ -800,10 +800,6 @@
   .s-imaginaire__to li {
     gap: 0.6rem;
     font-size: clamp(1.45rem, 7.4vw, 2.6rem);
-  }
-
-  .pav-story__title {
-    font-size: clamp(1.5rem, 7.6vw, 2rem);
   }
 
   .s-logos__item {

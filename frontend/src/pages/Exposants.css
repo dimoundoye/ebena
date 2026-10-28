@@ -7,9 +7,9 @@
 }
 
 .exposants-facts li {
-  font-size: 0.91rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -17,7 +17,7 @@
 .exposants-facts strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 2.4rem;
+  font-size: var(--text-figure);
   font-weight: 600;
   font-variant-numeric: lining-nums;
   letter-spacing: 0;
@@ -41,7 +41,7 @@
 }
 
 .avantage p {
-  font-size: 1.17rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-soft);
 }
@@ -59,7 +59,7 @@
   grid-template-columns: 2.4rem 1fr;
   gap: 0.9rem;
   align-items: start;
-  font-size: 1.2rem;
+  font-size: var(--text-body);
   color: var(--text-soft);
 }
 
@@ -71,7 +71,7 @@
   border-radius: 50%;
   border: 1px solid var(--or-500);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--text-h5);
   font-weight: 600;
   font-variant-numeric: lining-nums;
   color: var(--ebene-900);
@@ -142,14 +142,14 @@
 
 .pack-option__name {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: var(--text-h5);
   font-weight: 600;
   line-height: 1.1;
   color: var(--ebene-900);
 }
 
 .pack-option__meta {
-  font-size: 0.99rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 

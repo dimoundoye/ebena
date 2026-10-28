@@ -18,7 +18,7 @@ export default function ClosingCta({
 }) {
   return (
     <div className="container closing-cta">
-      <div className="build build--fade" style={order(0)} aria-hidden="true">
+      <div className="build" style={order(0)} aria-hidden="true">
         <CowriePair className="closing-cta__cowries" />
       </div>
       <p className="eyebrow eyebrow--center build" style={order(1)}>

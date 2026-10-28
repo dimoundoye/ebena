@@ -29,7 +29,7 @@
 .scene__body {
   position: relative;
   z-index: 1;
-  padding-block: clamp(5rem, 11vw, 9rem);
+  padding-block: var(--space-section);
 }
 
 /* Section dont le contenu touche les bords (ex. la carte du Carrefour) */
@@ -124,7 +124,7 @@
 /* --- Typographie ---------------------------------------------------------------- */
 
 .scene-title {
-  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-size: var(--text-h2);
   line-height: 1.04;
 }
 
@@ -132,9 +132,9 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.86rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -147,7 +147,7 @@
 
 .scene-quote {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-size: var(--text-h4);
   font-weight: 500;
   line-height: 1.3;
   color: var(--ebene-800);
@@ -168,52 +168,10 @@
   transform: translate3d(0, 1.6rem, 0);
 }
 
-.scenes[data-ready] .build--zoom:not([data-in]) {
-  transform: scale(0.85);
-}
-
-.scenes[data-ready] .build--left:not([data-in]) {
-  transform: translate3d(-2rem, 0, 0);
-}
-
-.scenes[data-ready] .build--fade:not([data-in]) {
-  transform: none;
-}
-
-.scenes[data-ready] .build--wipe:not([data-in]) {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(-0.3em 100% -0.3em 0);
-}
-
-.scenes[data-ready] .build--wipe[data-in] {
-  clip-path: inset(-0.3em -0.3em -0.3em 0);
-}
-
-/* Porte : l'élément (un portrait) s'ouvre depuis une arche étroite, puis montre son ombre */
-.scenes[data-ready] .build--arch {
-  transition:
-    opacity 0.8s var(--ease-out),
-    clip-path 1.6s cubic-bezier(0.55, 0.05, 0.25, 1);
-  transition-delay: calc(min(var(--b, 0), 6) * 0.08s);
-}
-
-.scenes[data-ready] .build--arch:not([data-in]) {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(42% 26% 0 26% round 999px 999px 0 0);
-}
-
-.scenes[data-ready] .build--arch[data-in] {
-  clip-path: inset(-40px -40px -80px -40px round 0);
-}
-
 /* --- Transitions d'arrivée des sections -------------------------------------------- */
 
-/* Les décors (liseré, rideaux, cercle…) n'existent que pendant la transition */
-.scene__edge,
+/* Les décors (cadre de la porte, cercle doré) n'existent que pendant la transition */
 .scene__door,
-.scene__curtain,
 .scene__ring {
   display: none;
   position: absolute;
@@ -221,66 +179,13 @@
   pointer-events: none;
 }
 
-.scenes[data-ready] .scene[data-revealing] > :is(.scene__edge, .scene__door, .scene__ring) {
+.scenes[data-ready] .scene[data-revealing] > :is(.scene__door, .scene__ring) {
   display: flex;
 }
 
-.scenes[data-ready] .scene:not([data-revealed]) > .scene__curtain {
-  display: block;
-}
-
-/* Fondu */
+/* Fondu : l'apparition par défaut, discrète */
 .scenes[data-ready] .scene[data-transition='fondu']:not([data-revealed]) > .scene__layer {
   opacity: var(--re, 0);
-}
-
-/* Zoom : la section se pose en grandissant légèrement */
-.scenes[data-ready] .scene[data-transition='zoom']:not([data-revealed]) > .scene__layer {
-  opacity: var(--re, 0);
-  transform: scale(calc(0.92 + 0.08 * var(--re, 0)));
-  transform-origin: 50% 0;
-}
-
-/* Balayage : découverte de gauche à droite derrière un liseré en zigzag doré */
-.scenes[data-ready] .scene[data-transition='balayage']:not([data-revealed]) > .scene__layer,
-.scenes[data-ready] .scene[data-transition='drapeau']:not([data-revealed]) > .scene__layer {
-  clip-path: inset(0 calc((1 - var(--re, 0)) * 100%) 0 0);
-}
-
-.scene__edge {
-  top: 0;
-  bottom: 0;
-}
-
-.scene__edge--zigzag {
-  left: calc(var(--re, 0) * 100% - 28px);
-  width: 28px;
-  border-right: 2px solid var(--or-500);
-  background:
-    var(--zigzag-v) center top / 24px 18px repeat-y,
-    linear-gradient(90deg, rgba(251, 234, 209, 0), var(--ivoire-200));
-}
-
-/* Drapeau : le balayage est mené par les trois couleurs du Bénin */
-.scene__edge--benin {
-  left: calc(var(--re, 0) * 100% - 7.5vw);
-  width: 7.5vw;
-}
-
-.scene__edge--benin span {
-  flex: 1;
-}
-
-.scene__edge--benin span:nth-child(1) {
-  background: #008751;
-}
-
-.scene__edge--benin span:nth-child(2) {
-  background: #fcd116;
-}
-
-.scene__edge--benin span:nth-child(3) {
-  background: #e8112d;
 }
 
 /* Porte : la section s'ouvre comme une porte en arche, puis prend toute la largeur.
@@ -309,49 +214,6 @@
 /* Avant l'arrivée, le mur cache déjà toute la section */
 .scenes[data-ready] .scene[data-transition='porte']:not([data-revealing], [data-revealed]) > .scene__layer {
   visibility: hidden;
-}
-
-/* Rideau : deux pans de velours s'écartent sur la scène */
-.scene__curtain {
-  top: 0;
-  height: min(100%, 110vh);
-  width: 51%;
-  background:
-    linear-gradient(180deg, rgba(20, 4, 2, 0.45) 0%, transparent 25%, transparent 70%, rgba(20, 4, 2, 0.55) 100%),
-    repeating-linear-gradient(90deg, #4c100b 0, #7a2017 1.5vw, #9c3226 2.3vw, #6b1a13 3.4vw, #4c100b 4.4vw);
-}
-
-.scene__curtain--left {
-  left: 0;
-  transform: translateX(calc(var(--re, 0) * -101%));
-  box-shadow:
-    inset -9px 0 0 -3px var(--or-500),
-    24px 0 40px rgba(20, 4, 2, 0.35);
-}
-
-.scene__curtain--right {
-  right: 0;
-  transform: translateX(calc(var(--re, 0) * 101%));
-  box-shadow:
-    inset 9px 0 0 -3px var(--or-500),
-    -24px 0 40px rgba(20, 4, 2, 0.35);
-}
-
-/* Stores : la section apparaît par bandes horizontales, comme un tissu qui se déroule */
-.scenes[data-ready] .scene[data-transition='stores']:not([data-revealed]) > .scene__layer {
-  --stripe: calc(var(--re, 0) * 9vh);
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--stripe), transparent var(--stripe), transparent 9vh);
-  mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--stripe), transparent var(--stripe), transparent 9vh);
-}
-
-/* Poussée : la section glisse depuis la droite, comme un tram qui entre en station */
-.scenes[data-ready] .scene[data-transition='poussee']:not([data-revealed]) > .scene__layer {
-  transform: translateX(calc((1 - var(--re, 0)) * 100%));
-}
-
-/* Fondu au noir : la salle s'assombrit à l'approche des intervenants */
-.scenes[data-ready] .scene[data-transition='noir']:not([data-revealed]) .scene__bg {
-  opacity: var(--re, 0);
 }
 
 /* Cercle : la section s'ouvre depuis un soleil doré */

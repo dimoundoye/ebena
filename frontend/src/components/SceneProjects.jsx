@@ -24,7 +24,7 @@ export default function SceneProjects() {
       </div>
       <ol className="s-scene__list">
         {SCENE.projets.map((projet, index) => (
-          <li key={projet.slug} className="build build--left" style={order(1 + index)}>
+          <li key={projet.slug} className="build" style={order(1 + index)}>
             <Link to={`#${projet.slug}`} className="s-scene__item">
               <span className="s-scene__num" aria-hidden="true">
                 {pad(index + 1)}

@@ -91,23 +91,23 @@
 }
 
 .tramline__index {
-  font-size: 0.81rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
 
 .tramline__name {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-size: var(--text-h4);
   font-weight: 500;
   line-height: 1.05;
   color: var(--ebene-900);
 }
 
 .tramline__meaning {
-  font-size: 1.09rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-soft);
 }
@@ -119,7 +119,7 @@
 .tramline__text {
   max-width: 19rem;
   margin-top: 0.4rem;
-  font-size: 1.09rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--text-soft);
 }
@@ -128,14 +128,6 @@
   .tramline__index,
   .tramline__text {
     display: none;
-  }
-
-  .tramline__name {
-    font-size: 1.3rem;
-  }
-
-  .tramline__meaning {
-    font-size: 0.96rem;
   }
 
   .tramline__meaning span {

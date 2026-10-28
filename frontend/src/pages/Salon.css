@@ -20,9 +20,9 @@
   border-radius: 999px;
   background: var(--ebene-900);
   color: var(--or-200);
-  font-size: 0.81rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   transform: rotate(-2.5deg);
   box-shadow: 0 12px 24px -12px rgba(30, 10, 6, 0.8);
@@ -40,7 +40,7 @@
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--line-strong);
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-size: var(--text-h3);
   font-weight: 500;
   line-height: 1.1;
   color: var(--ebene-900);
@@ -56,9 +56,9 @@
 
 .salon-themes small {
   font-family: var(--font-sans);
-  font-size: 0.89rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tracking-label);
   color: var(--or-600);
 }
 
@@ -118,9 +118,9 @@
 
 .salon-parrain__role {
   margin-top: -0.6rem;
-  font-size: 0.99rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -141,7 +141,7 @@
   max-width: 860px;
   margin-bottom: 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-size: var(--text-h4);
   font-weight: 500;
   color: var(--ebene-900);
 }

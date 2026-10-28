@@ -109,35 +109,12 @@
   transition: none;
 }
 
-/* Nantes : un point lumineux et deux ondes qui s'élargissent */
+/* Nantes : un point lumineux */
 .s-carrefour__hub-dot {
   fill: #fff2cf;
   filter: drop-shadow(0 0 4px rgba(246, 203, 116, 1));
 }
 
-.s-carrefour__pulse {
-  fill: none;
-  stroke: var(--or-300);
-  stroke-width: 1.2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: carrefour-pulse 2.8s var(--ease-out) infinite;
-}
-
-.s-carrefour__pulse--late {
-  animation-delay: 1.4s;
-}
-
-@keyframes carrefour-pulse {
-  from {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(4.5);
-  }
-}
 
 /* Repères des pays (posés en pourcentage sur la carte) et étiquettes */
 .s-carrefour__markers {

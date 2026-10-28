@@ -11,9 +11,9 @@
 }
 
 .countdown__title {
-  font-size: 0.81rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -45,7 +45,7 @@
 
 .countdown__value {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: var(--text-figure);
   font-weight: 600;
   line-height: 1;
   color: var(--ebene-900);
@@ -54,9 +54,9 @@
 
 .countdown__label {
   margin-top: 0.3rem;
-  font-size: 0.81rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -94,14 +94,14 @@
 
 .countdown--large .countdown__label {
   margin-top: 0.7rem;
-  font-size: 0.86rem;
-  letter-spacing: 0.26em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   color: var(--ebene-800);
 }
 
 .countdown__live {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--text-h5);
   font-weight: 500;
   color: var(--ebene-900);
 }

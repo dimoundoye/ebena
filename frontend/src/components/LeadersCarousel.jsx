@@ -225,7 +225,7 @@ export default function LeadersCarousel({ heading = true }) {
 
       {/* Une seule entrée en scène pour les affiches et les vignettes : sur grand écran, ce bloc
           reste fixe et des vignettes au bas de l'écran ne seraient jamais « entrées » */}
-      <div className="leaders-show__stage build build--fade" style={order(1)}>
+      <div className="leaders-show__stage build" style={order(1)}>
         <div className="leaders-show__viewport" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
           <div className="leaders-show__flow">
             {LEADERS.map((leader, index) => (

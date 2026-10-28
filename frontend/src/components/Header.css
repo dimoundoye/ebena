@@ -84,10 +84,8 @@
 .main-nav__link {
   position: relative;
   padding: 0.5rem 0;
-  font-size: 0.91rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-decoration: none;
   color: var(--ebene-800);
   transition: color 0.3s;
@@ -202,7 +200,7 @@
 .mobile-menu__list a {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-size: var(--text-h3);
   font-weight: 500;
   line-height: 1.15;
   text-decoration: none;
@@ -241,9 +239,9 @@
 }
 
 .mobile-menu__date {
-  font-size: 0.91rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -258,7 +256,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.13rem;
+  font-size: var(--text-sm);
   color: var(--text-soft);
 }
 

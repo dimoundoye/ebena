@@ -6,9 +6,9 @@
 .partners__title {
   margin-bottom: 1.2rem;
   font-family: var(--font-sans);
-  font-size: 0.91rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }

@@ -32,7 +32,7 @@ export function Pourquoi() {
           La réappropriation du sens historique d’un <em className="text-gold">mot</em>
         </h2>
         <div className="s-pourquoi__word">
-          <span className="s-pourquoi__new build build--zoom" style={order(2)}>
+          <span className="s-pourquoi__new build" style={order(2)}>
             ÉBËNA
           </span>
         </div>
@@ -70,7 +70,7 @@ export function Imaginaire() {
         </p>
         <ul className="s-imaginaire__to">
           {MANIFESTE.to.map((word, index) => (
-            <li key={word} className="build build--wipe" style={order(1 + index * 1.5)}>
+            <li key={word} className="build" style={order(1 + index * 1.5)}>
               {word}
             </li>
           ))}
@@ -93,7 +93,7 @@ export function Chiffres() {
       </p>
       <h2 className="s-chiffres__phrase">
         {CHIFFRES.map((chiffre, index) => (
-          <span key={chiffre.label} className="build build--fade" style={order(1 + index * 1.5)}>
+          <span key={chiffre.label} className="build" style={order(1 + index * 1.5)}>
             {index > 0 && (index === last ? ' et ' : ', ')}
             <Link to={CHIFFRE_ANCRES[index]} className="s-chiffres__part">
               <span className="s-chiffres__value">{chiffre.value}</span>&nbsp;
@@ -177,7 +177,7 @@ export function Leaders() {
 export function Benin() {
   return (
     <div className="container s-benin">
-      <div className="s-benin__visual build build--zoom" style={order(0)} aria-hidden="true">
+      <div className="s-benin__visual build" style={order(0)} aria-hidden="true">
         <div className="s-benin__flag">
           <span />
           <span />
@@ -205,7 +205,7 @@ export function Benin() {
 export function Parrain() {
   return (
     <div className="container s-parrain">
-      <figure className="s-parrain__photo build build--zoom" style={order(0)}>
+      <figure className="s-parrain__photo build" style={order(0)}>
         <div className="arch-frame">
           <div className="arch">
             <img
@@ -301,7 +301,7 @@ export function Partenaires() {
   return (
     <div className="container s-partenaires">
       <div className="s-partenaires__head">
-        <div className="build build--fade" style={order(0)} aria-hidden="true">
+        <div className="build" style={order(0)} aria-hidden="true">
           <CowriePair className="s-partenaires__cowries" />
         </div>
         <h2 className="scene-title build" style={order(1)}>
@@ -310,7 +310,7 @@ export function Partenaires() {
       </div>
       <ul className="s-logos">
         {logos.map((partner, index) => (
-          <li key={partner.slug} className="s-logos__item build build--zoom" style={order(index * 0.5)}>
+          <li key={partner.slug} className="s-logos__item build" style={order(index * 0.5)}>
             <img src={`/images/partenaires/${partner.slug}.webp`} alt={partner.name} loading="lazy" decoding="async" />
           </li>
         ))}
@@ -331,7 +331,7 @@ export function RendezVous() {
       <h2 className="scene-title build" style={order(1)}>
         Le compte à rebours <em className="text-gold">est lancé</em>
       </h2>
-      <div className="build build--zoom" style={order(2)}>
+      <div className="build" style={order(2)}>
         <Countdown className="countdown--large" showTitle={false} />
       </div>
       <p className="s-rdv__where build" style={order(3)}>

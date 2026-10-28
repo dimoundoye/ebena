@@ -2,16 +2,16 @@ import { Children, cloneElement, isValidElement, useLayoutEffect, useRef } from 
 import './scene.css';
 
 // Page en sections qui défilent normalement : chaque section arrive avec une transition
-// (balayage, porte en arche, rideau…) qui avance au rythme du défilement, sans jamais le bloquer
-// ni le corriger. Variables posées par SceneFlow :
+// qui avance au rythme du défilement, sans jamais le bloquer ni le corriger : un fondu discret
+// partout, la porte en arche pour les pavillons et le cercle doré pour le rendez-vous final. Variables posées par SceneFlow :
 // --r / --re : progression de l'arrivée de la section (linéaire / adoucie), de 0 à 1
 // --q        : progression d'un élément [data-progress] dans l'écran (ex. le tram du Voyage)
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 // Hauteur d'écran à parcourir pour révéler entièrement une section (fraction de l'écran)
-const SPAN = { default: 0.6, noir: 0.4, porte: 0.85, rideau: 0.75, cercle: 0.9 };
+const SPAN = { default: 0.6, porte: 0.85, cercle: 0.9 };
 // Niveau de révélation à partir duquel la section est « arrivée » (contenu animé qui en dépend)
-const SHOWN_AT = { default: 0.3, noir: 0.8, cercle: 0.5 };
+const SHOWN_AT = { default: 0.3, cercle: 0.5 };
 // Tons dessinés en panneaux arrondis sur la page ; les autres (ivoire, soleil) se confondent avec elle
 const PANEL_TONES = new Set(['sable', 'ebene', 'bordeaux', 'couloir']);
 
@@ -20,25 +20,8 @@ const easeOut = (t) => 1 - (1 - t) ** 3;
 
 function SceneDecor({ type }) {
   switch (type) {
-    case 'balayage':
-      return <div className="scene__edge scene__edge--zigzag" aria-hidden="true" />;
-    case 'drapeau':
-      return (
-        <div className="scene__edge scene__edge--benin" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-      );
     case 'porte':
       return <div className="scene__door" aria-hidden="true" />;
-    case 'rideau':
-      return (
-        <>
-          <div className="scene__curtain scene__curtain--left" aria-hidden="true" />
-          <div className="scene__curtain scene__curtain--right" aria-hidden="true" />
-        </>
-      );
     case 'cercle':
       return <div className="scene__ring" aria-hidden="true" />;
     default:

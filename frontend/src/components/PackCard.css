@@ -89,9 +89,9 @@
 }
 
 .pack-card__kicker {
-  font-size: 0.84rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.32em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ebene-800);
 }
@@ -121,7 +121,7 @@
 .pack-card__price {
   font-variant-numeric: lining-nums;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4vw, 3.3rem);
+  font-size: var(--text-figure);
   font-weight: 600;
   line-height: 1.05;
   color: var(--ebene-900);
@@ -134,9 +134,9 @@
 }
 
 .pack-card__surface {
-  font-size: 0.94rem;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--or-700);
 }
@@ -155,7 +155,7 @@
   grid-template-columns: 2.3rem 1fr;
   gap: 0.85rem;
   align-items: center;
-  font-size: 1.11rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-soft);
 }
@@ -187,7 +187,7 @@
 
 .pack-card__more {
   margin-top: 0.9rem;
-  font-size: 1.03rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--or-700);
 }
@@ -196,7 +196,7 @@
   margin-top: auto;
   padding-top: 1.6rem;
   font-family: var(--font-display);
-  font-size: 1.26rem;
+  font-size: var(--text-lead);
   line-height: 1.4;
   text-align: center;
   color: var(--ebene-800);

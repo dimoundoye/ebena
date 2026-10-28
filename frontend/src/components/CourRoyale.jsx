@@ -11,7 +11,7 @@ export default function CourRoyale({ full = false }) {
   const projet = SCENE.projets[0];
   return (
     <div className="container s-cour">
-      <div className="s-cour__crest build build--zoom" style={order(0)} aria-hidden="true">
+      <div className="s-cour__crest build" style={order(0)} aria-hidden="true">
         <div className="s-cour__arch">
           <Crown />
           <span className="s-cour__maison">{COUR_ROYALE.maison}</span>

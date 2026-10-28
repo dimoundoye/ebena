@@ -13,7 +13,7 @@ function ChefDeProjet() {
   return (
     <div className="container team-lead">
       <figure className="team-lead__photo">
-        <div className="team-lead__frame build build--arch" style={order(0)}>
+        <div className="team-lead__frame">
           <img
             src={`/images/equipe/${CHEF_DE_PROJET.slug}.webp`}
             alt={`${CHEF_DE_PROJET.name}, ${CHEF_DE_PROJET.role}`}
@@ -74,8 +74,8 @@ function useWallColumns(count) {
 }
 
 // Une équipe en mur d'arches : les colonnes sont décalées et glissent chacune à sa vitesse au fil du
-// défilement (--q, posé par SceneFlow) ; chaque portrait s'ouvre comme une porte en entrant dans
-// l'écran, et son arche devient rectangle au survol pour montrer toute l'affiche.
+// défilement (--q, posé par SceneFlow) ; les portraits sont affichés d'emblée, et leur arche devient
+// rectangle au survol pour montrer toute l'affiche.
 function Team({ eyebrow, title, people }) {
   const columns = useWallColumns(people.length);
   return (
@@ -100,7 +100,7 @@ function Team({ eyebrow, title, people }) {
           return (
             <li key={person.slug} className="arch-wall__item" style={{ '--lift': WALL_LIFT[column], '--drift': WALL_DRIFT[column] }}>
               <figure className="arch-card">
-                <div className="arch-card__reveal build build--arch" style={order(column)}>
+                <div className="arch-card__reveal">
                   <div className="arch-card__door">
                     <div className="arch-card__window">
                       <img
@@ -108,13 +108,12 @@ function Team({ eyebrow, title, people }) {
                         alt={`${person.name}, ${person.role}`}
                         width="400"
                         height="596"
-                        loading="lazy"
                         decoding="async"
                       />
                     </div>
                   </div>
                 </div>
-                <figcaption className="arch-card__caption build" style={order(column + 2)}>
+                <figcaption className="arch-card__caption">
                   <span className="arch-card__name">{person.name}</span>
                   <span className="arch-card__role">{person.role}</span>
                 </figcaption>
@@ -146,7 +145,7 @@ export default function Equipe() {
         <Scene id="chef-de-projet">
           <ChefDeProjet />
         </Scene>
-        <Scene id="equipe-du-salon" tone="sable" transition="balayage">
+        <Scene id="equipe-du-salon" tone="sable" transition="fondu">
           <Team
             eyebrow="Équipe du salon"
             title={
@@ -157,7 +156,7 @@ export default function Equipe() {
             people={EQUIPE_SALON}
           />
         </Scene>
-        <Scene id="equipe-du-projet" transition="porte">
+        <Scene id="equipe-du-projet" transition="fondu">
           <Team
             eyebrow="Équipe du projet"
             title={
