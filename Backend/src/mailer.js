@@ -29,4 +29,7 @@ async function sendMail({ to, subject, html, text, replyTo }) {
   }
 }
 
-module.exports = { sendMail };
+// Sans SMTP (développement), les e-mails ne partent pas : le back-office affiche alors les liens d'invitation.
+const isMailConfigured = () => Boolean(transporter);
+
+module.exports = { sendMail, isMailConfigured };

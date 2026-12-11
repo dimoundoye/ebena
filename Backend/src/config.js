@@ -43,6 +43,11 @@ module.exports = {
   adminSessionHours: Number(env.ADMIN_SESSION_HOURS) || 8,
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : isProd,
   seedAdmin: { email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD },
+  // Validité d'un lien d'invitation (ou de réinitialisation) envoyé à un collaborateur
+  invitationJours: Number(env.INVITATION_JOURS) || 7,
+  // Durée de conservation des formulaires (stands, inscriptions, demandes), à aligner sur les mentions légales.
+  // Au-delà, le back-office les signale et propose de les purger. La newsletter est conservée jusqu'à la désinscription.
+  conservationMois: Number(env.CONSERVATION_MOIS) || 24,
 
   mail: {
     host: env.SMTP_HOST,

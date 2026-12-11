@@ -90,6 +90,11 @@ export const EXPOSITIONS = {
   ambition: 'Six pavillons thématiques, six univers, six portes d’entrée, une même ambition : faire dialoguer les talents africains avec Nantes, l’Europe et le monde.',
 };
 
+// Maison de chaque pavillon, modélisée et rendue dans Blender (design/blender/pavillons.py), en
+// 1000 px et en 600 px (scripts/variantes.py) : à passer en srcset avec des sizes
+export const pavillonImage = (slug) => `/images/pavillons/${slug}.webp`;
+export const pavillonSrcSet = (slug) => `/images/pavillons/${slug}-600.webp 600w, ${pavillonImage(slug)} 1000w`;
+
 export const PAVILLONS = [
   {
     slug: 'memoire',
@@ -447,6 +452,7 @@ export const INTERETS = [
 export const SUJETS = [
   { value: 'information', label: 'Information générale' },
   { value: 'exposer', label: 'Exposer au salon' },
+  { value: 'professionnel', label: 'Espace professionnel / Africa Business Meeting' },
   { value: 'partenariat', label: 'Partenariat / sponsoring' },
   { value: 'presse', label: 'Presse / médias' },
   { value: 'benevolat', label: 'Bénévolat' },

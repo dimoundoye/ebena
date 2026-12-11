@@ -7,6 +7,7 @@
   color-scheme: light;
 
   /* Ivoire & sable */
+  --blanc-casse: #fffdf9;
   --ivoire-50: #fffbf4;
   --ivoire-100: #fdf5e8;
   --ivoire-200: #fbead1;
@@ -32,7 +33,8 @@
   --bordeaux: #761f18;
 
   /* Rôles */
-  --bg: var(--ivoire-100);
+  /* Fond général blanc cassé ; les panneaux teintés gardent l’ivoire */
+  --bg: var(--blanc-casse);
   --bg-alt: var(--ivoire-200);
   --surface: var(--ivoire-50);
   --text: #2e1a0c;

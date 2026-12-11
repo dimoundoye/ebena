@@ -245,6 +245,55 @@
   }
 }
 
+/* Sur ordinateur, le hero tient toujours dans la hauteur de l'écran : logo, arche et espacements
+   se resserrent sur les écrans bas (portable à 100 %, Windows à 125 %…), sans rien changer sur
+   les écrans assez hauts, où les tailles maximales s'appliquent. */
+@media (min-width: 961px) {
+  .hero {
+    min-height: max(100svh, 600px);
+    padding-top: calc(var(--header-h) + clamp(0.5rem, 3svh, 3rem));
+    padding-bottom: clamp(1.25rem, 4svh, 5rem);
+  }
+
+  .hero__text {
+    gap: clamp(0.85rem, 2.4svh, 1.5rem);
+  }
+
+  .hero__title {
+    width: min(100%, 640px, 70svh);
+  }
+
+  .hero__lead {
+    line-height: 1.6;
+  }
+
+  .hero__meta {
+    padding-block: clamp(0.2rem, 1.6svh, 1.1rem);
+  }
+
+  /* Arche plus grande (jusqu'à 540 px de large) : elle prend toute la hauteur disponible
+     sous l'en-tête, moins les marges du hero et le liseré doré. */
+  .hero__visual {
+    --arch-max: calc((100svh - var(--header-h) - 5.25rem) * 11 / 16);
+    padding-block: 14px;
+  }
+
+  .hero__arch-frame {
+    width: min(100%, 540px, var(--arch-max));
+  }
+
+  /* Le soleil garde la même proportion par rapport à l'arche (600 / 440) */
+  .hero__sun {
+    width: min(130%, 735px, var(--arch-max) * 1.36);
+  }
+
+  /* La frise suit le bord droit de l'arche agrandie ; quand l'arche remplit sa colonne,
+     elle déborde dans la marge de la page, sans jamais sortir de l'écran. */
+  .hero__band {
+    right: max(8px - max(var(--gutter), (100vw - var(--container)) / 2), 50% - min(270px, var(--arch-max) / 2, 50%) - 66px);
+  }
+}
+
 /* --- Responsive -------------------------------------------------------------------------- */
 
 @media (max-width: 960px) {

@@ -66,9 +66,9 @@ export default function MentionsLegales() {
               <strong>Durée de conservation :</strong> <span className="todo">[à définir, par exemple jusqu’à 12 mois après le salon]</span>.
             </li>
             <li>
-              <strong>Vos droits :</strong> vous pouvez accéder à vos données, les rectifier, demander leur suppression ou vous
-              désinscrire de la newsletter à tout moment en écrivant à <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>.
-              Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).
+              <strong>Vos droits :</strong> vous pouvez accéder à vos données, les rectifier ou demander leur suppression en
+              écrivant à <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>. Chaque e-mail de la newsletter contient un
+              lien pour vous désinscrire en un clic. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).
             </li>
           </ul>
 

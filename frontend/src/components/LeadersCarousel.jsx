@@ -3,7 +3,11 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { LEADERS, SCENE } from '../data/site.js';
 import Button from './Button.jsx';
 import { order } from './scene/order.js';
+import { srcSet } from '../lib/images.js';
 import './LeadersCarousel.css';
+
+// Affiches des intervenants ; les vignettes prennent leurs variantes réduites (scripts/variantes.py)
+const posterSrc = (slug) => `/images/leaders/${slug}.webp`;
 
 const AUTOPLAY_DELAY = 6000;
 // À partir de cette largeur, les intervenants défilent avec la page (voir LeadersCarousel.css)
@@ -230,7 +234,17 @@ export default function LeadersCarousel({ heading = true }) {
           <div className="leaders-show__flow">
             {LEADERS.map((leader, index) => (
               <figure key={leader.slug} className="leaders-show__poster" style={{ '--i': index }} onClick={() => show(index)} aria-hidden="true">
-                <img src={`/images/leaders/${leader.slug}.webp`} alt="" width="615" height="922" loading="lazy" decoding="async" draggable="false" />
+                <img
+                  src={posterSrc(leader.slug)}
+                  srcSet={srcSet(posterSrc(leader.slug), 615, [160, 480])}
+                  sizes="(max-width: 900px) min(40vh, 70vw), min(43vh, 390px)"
+                  alt=""
+                  width="615"
+                  height="922"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
               </figure>
             ))}
           </div>
@@ -246,7 +260,16 @@ export default function LeadersCarousel({ heading = true }) {
                 aria-current={index === current ? 'true' : undefined}
                 title={leader.name}
               >
-                <img src={`/images/leaders/${leader.slug}.webp`} alt="" width="615" height="922" loading="lazy" decoding="async" />
+                <img
+                  src={`/images/leaders/${leader.slug}-160.webp`}
+                  srcSet={srcSet(posterSrc(leader.slug), 615, [160, 480])}
+                  sizes="48px"
+                  alt=""
+                  width="615"
+                  height="922"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="sr-only">{leader.name}</span>
               </button>
             </li>

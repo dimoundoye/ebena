@@ -1,5 +1,5 @@
 const { z } = require('zod');
-const { PACKS, PAVILLONS, INTERETS, PROFILS, JOURS, SUJETS, STATUTS } = require('./constants');
+const { PACKS, PAVILLONS, INTERETS, PROFILS, JOURS, SUJETS, STATUTS, STATUTS_DEMANDE, ONGLETS } = require('./constants');
 
 const keys = (obj) => Object.keys(obj);
 
@@ -111,7 +111,51 @@ const reservationUpdateSchema = z
   })
   .refine((value) => value.statut !== undefined || value.note_interne !== undefined, 'Aucune modification fournie.');
 
-const messageUpdateSchema = z.object({ lu: z.boolean({ error: 'Valeur invalide.' }) });
+const messageUpdateSchema = z
+  .object({
+    statut: z.enum(keys(STATUTS_DEMANDE), { error: 'Statut inconnu.' }).optional(),
+    note_interne: z.string().trim().max(3000).optional().nullable(),
+  })
+  .refine((value) => value.statut !== undefined || value.note_interne !== undefined, 'Aucune modification fournie.');
+
+const desinscriptionSchema = z.object({
+  jeton: z.string({ error: 'Lien invalide.' }).trim().min(16, 'Lien invalide.').max(200, 'Lien invalide.'),
+});
+
+// --- Comptes du back-office ---
+const motDePasse = z
+  .string({ error: 'Le mot de passe est obligatoire.' })
+  .min(10, 'Le mot de passe doit contenir au moins 10 caractères.')
+  .max(200, '200 caractères maximum.');
+
+const onglets = z
+  .array(z.enum(keys(ONGLETS)), { error: 'Rubriques invalides.' })
+  .transform((items) => [...new Set(items)]);
+
+const invitationSchema = z.object({
+  email,
+  nom: optional(120),
+  onglets,
+});
+
+const collaborateurUpdateSchema = z
+  .object({ nom: optional(120), onglets: onglets.optional() })
+  .refine((value) => value.nom !== null || value.onglets !== undefined, 'Aucune modification fournie.');
+
+const accepterInvitationSchema = z.object({
+  jeton: z.string({ error: 'Lien invalide.' }).trim().min(16, 'Lien invalide.').max(200, 'Lien invalide.'),
+  nom: required('Votre nom', 120),
+  password: motDePasse,
+});
+
+const compteUpdateSchema = z.object({ nom: required('Votre nom', 120) });
+
+const changerMotDePasseSchema = z.object({
+  actuel: z.string({ error: 'Le mot de passe actuel est obligatoire.' }).min(1, 'Le mot de passe actuel est obligatoire.').max(200),
+  nouveau: motDePasse,
+});
+
+const rechercheDonneesSchema = z.object({ email });
 
 // Retourne { data } si valide, sinon { errors: { champ: message } } (premier message par champ).
 function validate(schema, input) {
@@ -134,4 +178,11 @@ module.exports = {
   loginSchema,
   reservationUpdateSchema,
   messageUpdateSchema,
+  desinscriptionSchema,
+  invitationSchema,
+  collaborateurUpdateSchema,
+  accepterInvitationSchema,
+  compteUpdateSchema,
+  changerMotDePasseSchema,
+  rechercheDonneesSchema,
 };

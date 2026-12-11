@@ -37,4 +37,10 @@ function toCsv(columns, rows) {
   return `﻿${[header, ...lines].join('\r\n')}`;
 }
 
-module.exports = { makeReference, insertWithReference, toCsv, UNIQUE_VIOLATION };
+// « jean.dupont@gmail.com » → « je•••@gmail.com » : reconnaissable pour l'équipe, sans exposer l'adresse.
+function maskEmail(email) {
+  const [user = '', domain = ''] = String(email).split('@');
+  return `${user.slice(0, 2)}•••@${domain}`;
+}
+
+module.exports = { makeReference, insertWithReference, toCsv, maskEmail, UNIQUE_VIOLATION };

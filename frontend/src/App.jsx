@@ -10,11 +10,13 @@ import Partenaires from './pages/Partenaires.jsx';
 import Inscription from './pages/Inscription.jsx';
 import Contact from './pages/Contact.jsx';
 import MentionsLegales from './pages/MentionsLegales.jsx';
+import NewsletterDesinscription from './pages/NewsletterDesinscription.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Le back-office est chargé à part : les visiteurs ne téléchargent pas son code.
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin.jsx'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard.jsx'));
+const AdminInvitation = lazy(() => import('./pages/admin/AdminInvitation.jsx'));
 
 export default function App() {
   return (
@@ -29,6 +31,7 @@ export default function App() {
         <Route path="inscription" element={<Inscription />} />
         <Route path="contact" element={<Contact />} />
         <Route path="mentions-legales" element={<MentionsLegales />} />
+        <Route path="newsletter/desinscription" element={<NewsletterDesinscription />} />
         <Route path="*" element={<NotFound />} />
       </Route>
       <Route
@@ -36,6 +39,14 @@ export default function App() {
         element={
           <Suspense fallback={null}>
             <AdminLogin />
+          </Suspense>
+        }
+      />
+      <Route
+        path="admin/invitation"
+        element={
+          <Suspense fallback={null}>
+            <AdminInvitation />
           </Suspense>
         }
       />

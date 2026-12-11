@@ -18,6 +18,7 @@ import Icon from '../../components/Icon.jsx';
 import TramLine from '../../components/TramLine.jsx';
 import { CowriePair } from '../../components/Cowrie.jsx';
 import { order } from '../../components/scene/order.js';
+import { srcSet } from '../../lib/images.js';
 import PavillonsStory from './PavillonsStory.jsx';
 import LeadersCarousel from '../../components/LeadersCarousel.jsx';
 
@@ -93,8 +94,7 @@ export function Chiffres() {
       </p>
       <h2 className="s-chiffres__phrase">
         {CHIFFRES.map((chiffre, index) => (
-          <span key={chiffre.label} className="build" style={order(1 + index * 1.5)}>
-            {index > 0 && (index === last ? ' et ' : ', ')}
+          <span key={chiffre.label} className="s-chiffres__line build" style={order(1 + index * 1.5)}>
             <Link to={CHIFFRE_ANCRES[index]} className="s-chiffres__part">
               <span className="s-chiffres__value">{chiffre.value}</span>&nbsp;
               <span className="s-chiffres__words">{chiffre.label}</span>
@@ -104,6 +104,8 @@ export function Chiffres() {
                 &nbsp;: <span className="text-gold">le Bénin</span>.
               </>
             )}
+            {/* Séparateur en fin de morceau : sur mobile, chaque morceau a sa propre ligne */}
+            {index < last && (index === last - 1 ? ' et ' : ', ')}
           </span>
         ))}
       </h2>
@@ -210,6 +212,8 @@ export function Parrain() {
           <div className="arch">
             <img
               src="/images/parrain-claudy-siar.webp"
+              srcSet={srcSet('/images/parrain-claudy-siar.webp', 768, [480])}
+              sizes="(max-width: 900px) 80vw, min(47vh, 420px)"
               alt={`${PARRAIN.name}, parrain d’ÉBËNA 2027`}
               width="768"
               height="1004"

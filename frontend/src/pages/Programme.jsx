@@ -132,7 +132,7 @@ export default function Programme() {
         <Scene id="introduction">
           <Introduction />
         </Scene>
-        {/* Le couloir des pavillons : une porte s'approche et s'ouvre sur chaque pavillon */}
+        {/* Les six pavillons, chacun dans sa couleur, avec sa maison à côté du texte */}
         <Scene id="pavillons" tone="couloir" transition="fondu" className="scene--flush">
           <PavillonsCorridor />
         </Scene>

@@ -1,6 +1,7 @@
 import { MapPin } from 'lucide-react';
 import { EVENT } from '../data/site.js';
 import { useDocumentMeta } from '../lib/useDocumentMeta.js';
+import { srcSet } from '../lib/images.js';
 import Button from '../components/Button.jsx';
 import SceneFlow, { Scene } from '../components/scene/SceneFlow.jsx';
 import CourRoyale from '../components/CourRoyale.jsx';
@@ -28,7 +29,15 @@ function Hero() {
       <div className="container hero__grid">
         <div className="hero__text">
           <h1 className="hero__title hero-in" style={{ '--d': '0.15s' }}>
-            <img src="/images/logo-ebena.webp" alt="ÉBËNA — Carrefour des talents, des identités et de l’avenir" width="1184" height="330" fetchPriority="high" />
+            <img
+              src="/images/logo-ebena.webp"
+              srcSet={srcSet('/images/logo-ebena.webp', 1184, [640])}
+              sizes="(max-width: 900px) min(92vw, 640px), min(48vw, 640px)"
+              alt="ÉBËNA — Carrefour des talents, des identités et de l’avenir"
+              width="1184"
+              height="330"
+              fetchPriority="high"
+            />
           </h1>
 
           <p className="hero__script script hero-in" style={{ '--d': '0.45s' }}>

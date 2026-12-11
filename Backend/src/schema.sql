@@ -70,3 +70,49 @@ CREATE TABLE IF NOT EXISTS newsletter (
   source     VARCHAR(40)  NOT NULL DEFAULT 'site',
   created_at TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
+
+-- --- Comptes du back-office ------------------------------------------------------------------------
+-- Un seul administrateur principal ; il invite des collaborateurs par e-mail et choisit les onglets
+-- qu'ils voient. Un compte invité n'a pas de mot de passe tant qu'il n'a pas accepté l'invitation.
+ALTER TABLE admins ALTER COLUMN password_hash DROP NOT NULL;
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'collaborateur'
+  CHECK (role IN ('principal', 'collaborateur'));
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS onglets TEXT[] NOT NULL DEFAULT '{}';
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS invitation_hash TEXT;
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS invitation_expires_at TIMESTAMPTZ;
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS invited_by INT REFERENCES admins (id) ON DELETE SET NULL;
+-- Incrémenté à chaque changement de mot de passe : les sessions ouvertes avant deviennent invalides.
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS session_version INT NOT NULL DEFAULT 0;
+CREATE UNIQUE INDEX IF NOT EXISTS admins_un_seul_principal ON admins (role) WHERE role = 'principal';
+CREATE UNIQUE INDEX IF NOT EXISTS admins_invitation_hash_idx ON admins (invitation_hash) WHERE invitation_hash IS NOT NULL;
+
+-- --- Demandes (formulaire de contact) : suivi comme les demandes de stand -----------------------------
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS statut VARCHAR(20) NOT NULL DEFAULT 'nouveau'
+  CHECK (statut IN ('nouveau', 'en_cours', 'traite'));
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS note_interne TEXT;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
+-- Ancien indicateur « lu » : un message lu devient « en cours », puis la colonne disparaît.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'messages' AND column_name = 'lu') THEN
+    UPDATE messages SET statut = 'en_cours' WHERE lu AND statut = 'nouveau';
+    ALTER TABLE messages DROP COLUMN lu;
+  END IF;
+END $$;
+
+-- --- Newsletter : preuve du consentement et lien de désinscription personnel --------------------------
+ALTER TABLE newsletter ADD COLUMN IF NOT EXISTS consentement_texte TEXT;
+ALTER TABLE newsletter ADD COLUMN IF NOT EXISTS desinscription_token TEXT NOT NULL DEFAULT replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+CREATE UNIQUE INDEX IF NOT EXISTS newsletter_desinscription_token_idx ON newsletter (desinscription_token);
+
+-- --- Journal des demandes d'exercice de droits (accès, suppression) et des purges ---------------------
+-- Ne garde pas l'adresse en clair : seulement une version masquée, pour la traçabilité.
+CREATE TABLE IF NOT EXISTS journal_donnees (
+  id          SERIAL PRIMARY KEY,
+  action      VARCHAR(30)  NOT NULL,
+  cible       VARCHAR(254) NOT NULL,
+  detail      TEXT,
+  admin_email VARCHAR(254),
+  created_at  TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS journal_donnees_created_at_idx ON journal_donnees (created_at DESC);

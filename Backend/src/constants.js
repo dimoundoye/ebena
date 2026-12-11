@@ -42,6 +42,7 @@ const JOURS = {
 const SUJETS = {
   information: 'Information générale',
   exposer: 'Exposer au salon',
+  professionnel: 'Espace professionnel / Africa Business Meeting',
   partenariat: 'Partenariat / sponsoring',
   presse: 'Presse / médias',
   benevolat: 'Bénévolat',
@@ -55,4 +56,28 @@ const STATUTS = {
   annule: 'Annulé',
 };
 
-module.exports = { PACKS, PAVILLONS, INTERETS, PROFILS, JOURS, SUJETS, STATUTS };
+// Suivi des demandes du formulaire de contact
+const STATUTS_DEMANDE = {
+  nouveau: 'Nouveau',
+  en_cours: 'En cours',
+  traite: 'Traité',
+};
+
+// Onglets du back-office que l'administrateur principal peut ouvrir à un collaborateur.
+// La vue d'ensemble est visible de tous (limitée aux onglets ouverts) ; l'onglet Équipe est réservé au principal.
+const ONGLETS = {
+  reservations: 'Demandes de stand',
+  inscriptions: 'Inscriptions visiteurs',
+  demandes: 'Demandes (contact)',
+  newsletter: 'Newsletter',
+  donnees: 'Données personnelles',
+};
+
+// Texte auquel l'abonné a consenti, gardé avec chaque inscription à la newsletter (preuve du consentement).
+// Garder synchronisé avec les libellés des cases à cocher du site.
+const CONSENTEMENTS_NEWSLETTER = {
+  inscription: 'Je souhaite recevoir la newsletter d’ÉBËNA (programme, invités, informations pratiques).',
+  site: 'Inscription volontaire à la newsletter d’ÉBËNA depuis le site.',
+};
+
+module.exports = { PACKS, PAVILLONS, INTERETS, PROFILS, JOURS, SUJETS, STATUTS, STATUTS_DEMANDE, ONGLETS, CONSENTEMENTS_NEWSLETTER };

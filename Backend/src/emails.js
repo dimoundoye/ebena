@@ -167,8 +167,67 @@ ${button(`${config.siteUrl}/admin`, 'Ouvrir le back-office')}`,
   };
 }
 
+// Accusé de réception envoyé à la personne qui a écrit (le cahier des charges demande une confirmation automatique).
+function contactConfirmation(m) {
+  return {
+    subject: `ÉBËNA 2027 — Nous avons bien reçu votre message`,
+    html: layout({
+      preheader: 'Notre équipe vous répond dans les meilleurs délais.',
+      title: 'Votre message est bien reçu',
+      body: `<p style="margin:0 0 12px;">Bonjour ${escapeHtml(m.nom)},</p>
+<p style="margin:0 0 12px;">Merci de nous avoir écrit. Votre message au sujet de « ${escapeHtml(SUJETS[m.sujet])} » a bien été transmis à l'équipe ÉBËNA, qui vous répondra dans les meilleurs délais.</p>
+<p style="margin:0 0 12px;padding:16px;background:${C.page};border-radius:10px;">${nl2br(m.message)}</p>
+<p style="margin:0;">À très bientôt,<br><em>L'équipe ÉBËNA</em></p>`,
+    }),
+  };
+}
+
+// --- Newsletter -------------------------------------------------------------------------------------
+
+const desinscriptionLink = (token) => `${config.siteUrl}/newsletter/desinscription?jeton=${encodeURIComponent(token)}`;
+
+function newsletterBienvenue(abonne) {
+  return {
+    subject: 'ÉBËNA 2027 — Votre inscription à la newsletter',
+    html: layout({
+      preheader: 'Programme, invités, informations pratiques : vous serez informé en premier.',
+      title: 'Bienvenue dans la newsletter',
+      body: `<p style="margin:0 0 12px;">Bonjour,</p>
+<p style="margin:0 0 12px;">Votre adresse <strong>${escapeHtml(abonne.email)}</strong> est bien inscrite à la newsletter d'ÉBËNA : vous recevrez les annonces du programme, des invités et les informations pratiques du salon.</p>
+<p style="margin:0 0 12px;font-size:13px;color:${C.muted};">Vous pouvez vous désinscrire à tout moment : <a href="${desinscriptionLink(abonne.desinscription_token)}" style="color:${C.gold};">se désinscrire de la newsletter</a>.</p>
+<p style="margin:0;">À très bientôt,<br><em>L'équipe ÉBËNA</em></p>`,
+    }),
+  };
+}
+
+// --- Back-office : invitation d'un collaborateur ---------------------------------------------------
+
+function invitation({ nom, inviteur, lien, onglets, expiresAt, reinitialisation }) {
+  const fin = new Date(expiresAt).toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' });
+  const title = reinitialisation ? 'Choisissez un nouveau mot de passe' : 'Vous êtes invité au back-office';
+  const intro = reinitialisation
+    ? `<p style="margin:0 0 12px;">${escapeHtml(inviteur)} vous envoie un lien pour choisir un nouveau mot de passe d'accès au back-office d'ÉBËNA.</p>`
+    : `<p style="margin:0 0 12px;">${escapeHtml(inviteur)} vous invite à rejoindre l'équipe du back-office d'ÉBËNA 2027, l'espace où sont suivies les demandes reçues par le site.</p>
+${detailsTable([['Vos rubriques', onglets.map(escapeHtml).join('<br>') || 'Vue d’ensemble']])}`;
+  return {
+    subject: reinitialisation ? 'ÉBËNA 2027 — Nouveau mot de passe pour le back-office' : 'ÉBËNA 2027 — Invitation au back-office',
+    html: layout({
+      preheader: `Lien valable jusqu'au ${fin}.`,
+      title,
+      body: `<p style="margin:0 0 12px;">Bonjour${nom ? ` ${escapeHtml(nom)}` : ''},</p>
+${intro}
+${button(lien, reinitialisation ? 'Choisir mon mot de passe' : 'Accepter l’invitation')}
+<p style="margin:16px 0 0;font-size:13px;color:${C.muted};">Ce lien est personnel et valable jusqu'au ${fin}. Si vous n'attendiez pas ce message, ignorez-le simplement.</p>`,
+    }),
+  };
+}
+
 module.exports = {
   escapeHtml,
+  contactConfirmation,
+  newsletterBienvenue,
+  desinscriptionLink,
+  invitation,
   reservationAdmin,
   reservationConfirmation,
   inscriptionConfirmation,

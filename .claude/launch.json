@@ -7,6 +7,22 @@
       "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "ebena-backend-test",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "Backend"],
+      "env": { "PORT": "4001", "SITE_URL": "http://localhost:5180" },
+      "port": 4001,
+      "autoPort": false
+    },
+    {
+      "name": "ebena-frontend-test",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "frontend", "--", "--port", "5180", "--strictPort"],
+      "env": { "VITE_API_PROXY": "http://localhost:4001" },
+      "port": 5180,
+      "autoPort": false
     }
   ]
 }

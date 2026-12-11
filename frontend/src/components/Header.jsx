@@ -1,9 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Mail, MapPin } from 'lucide-react';
-import { CONTACTS, EVENT, NAV } from '../data/site.js';
+import { EVENT, NAV } from '../data/site.js';
 import Button from './Button.jsx';
-import { CowriePair } from './Cowrie.jsx';
 import './Header.css';
 
 export default function Header() {
@@ -86,39 +84,42 @@ export default function Header() {
         </div>
       </div>
 
-      <div id="menu-mobile" className="mobile-menu" inert={!open}>
-        <div className="container mobile-menu__inner">
-          <nav aria-label="Navigation mobile">
-            <ul className="mobile-menu__list">
-              <li style={{ '--i': 0 }}>
-                <NavLink to="/" end>
-                  Accueil
-                </NavLink>
-              </li>
-              {NAV.map((item, index) => (
-                <li key={item.to} style={{ '--i': index + 1 }}>
-                  <NavLink to={item.to}>{item.label}</NavLink>
+      {/* Le menu descend du haut et ne couvre que la moitié de l'écran : un clic sur le reste le ferme */}
+      <div
+        id="menu-mobile"
+        className="mobile-menu"
+        inert={!open}
+        onClick={(event) => event.target === event.currentTarget && setOpen(false)}
+      >
+        <div className="mobile-menu__panel">
+          <div className="container mobile-menu__inner">
+            <nav aria-label="Navigation mobile">
+              <ul className="mobile-menu__list">
+                <li style={{ '--i': 0 }}>
+                  <NavLink to="/" end>
+                    Accueil
+                  </NavLink>
                 </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mobile-menu__footer">
-            <CowriePair className="mobile-menu__cowries" />
-            <p className="mobile-menu__date">
-              {EVENT.dates} · {EVENT.venue}, {EVENT.city}
-            </p>
-            <div className="mobile-menu__actions">
-              <Button to="/inscription">Je m’inscris</Button>
-              <Button to="/exposants" variant="ghost">
-                Devenir exposant
-              </Button>
+                {NAV.map((item, index) => (
+                  <li key={item.to} style={{ '--i': index + 1 }}>
+                    <NavLink to={item.to}>{item.label}</NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mobile-menu__footer">
+              <p className="mobile-menu__date">
+                {EVENT.dates} · {EVENT.venue}, {EVENT.city}
+              </p>
+              <div className="mobile-menu__actions">
+                <Button to="/inscription" size="sm">
+                  Je m’inscris
+                </Button>
+                <Button to="/exposants" variant="ghost" size="sm">
+                  Devenir exposant
+                </Button>
+              </div>
             </div>
-            <p className="mobile-menu__contact">
-              <Mail aria-hidden="true" /> <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>
-            </p>
-            <p className="mobile-menu__contact">
-              <MapPin aria-hidden="true" /> {EVENT.address}
-            </p>
           </div>
         </div>
       </div>

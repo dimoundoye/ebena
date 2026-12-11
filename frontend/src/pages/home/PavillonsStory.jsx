@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { PAVILLONS } from '../../data/site.js';
+import { PAVILLONS, pavillonImage, pavillonSrcSet } from '../../data/site.js';
 import Button from '../../components/Button.jsx';
-import Icon from '../../components/Icon.jsx';
-import '../../components/PavillonDoor.css';
 
-// Les six pavillons défilent normalement ; sur grand écran, une porte en arche reste à côté
-// du texte et change de panneau quand un nouveau pavillon passe au centre de l'écran.
+// Les six pavillons défilent normalement ; sur grand écran, la maison du pavillon (modélisée dans
+// Blender, design/blender/pavillons.py) reste à côté du texte et change quand un nouveau pavillon
+// passe au centre de l'écran.
 export default function PavillonsStory() {
   const [active, setActive] = useState(0);
   const itemsRef = useRef([]);
@@ -27,17 +26,21 @@ export default function PavillonsStory() {
   return (
     <div className="pav-story" style={{ '--f': active }}>
       <div className="pav-story__visual" aria-hidden="true">
-        <div className="pav-story__frame arch-frame">
-          <div className="arch pav-story__arch">
-            {PAVILLONS.map((pavillon, index) => (
-              <div key={pavillon.slug} className={`pav-story__panel pav-tone--${pavillon.slug}`} style={{ '--i': index }}>
-                <span className="pav-door__watermark">{pavillon.numero}</span>
-                <span className="pav-door__icon">
-                  <Icon name={pavillon.icon} />
-                </span>
-              </div>
-            ))}
-          </div>
+        <div className="pav-story__houses">
+          {PAVILLONS.map((pavillon, index) => (
+            <img
+              key={pavillon.slug}
+              className={`pav-story__house ${index === active ? 'is-active' : ''}`.trim()}
+              src={pavillonImage(pavillon.slug)}
+              srcSet={pavillonSrcSet(pavillon.slug)}
+              sizes="min(62vh, 560px)"
+              alt=""
+              width="1000"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
         </div>
         <p className="pav-story__counter">
           <span className="pav-story__digits">
@@ -62,10 +65,18 @@ export default function PavillonsStory() {
             data-index={index}
             className={`pav-story__item ${index === active ? 'is-active' : ''}`.trim()}
           >
-            {/* Petite porte propre à chaque pavillon, affichée sur mobile à la place de la grande */}
-            <span className={`pav-story__mini pav-tone--${pavillon.slug}`} aria-hidden="true">
-              <Icon name={pavillon.icon} />
-            </span>
+            {/* Petite maison propre à chaque pavillon, affichée sur mobile à la place de la grande */}
+            <img
+              className="pav-story__mini"
+              src={pavillonImage(pavillon.slug)}
+              srcSet={pavillonSrcSet(pavillon.slug)}
+              sizes="min(72vw, 18rem)"
+              alt=""
+              width="1000"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
             <p className="scene-kicker">Pavillon {pavillon.numero}</p>
             <h3 className="pav-story__title">{pavillon.short}</h3>
             <p className="scene-quote">« {pavillon.quote} »</p>
