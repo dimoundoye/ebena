@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
-import { CHEF_DE_PROJET, EQUIPE_PROJET, EQUIPE_SALON } from '../data/site.js';
-import { useDocumentMeta } from '../lib/useDocumentMeta.js';
-import PageHero from '../components/PageHero.jsx';
-import SceneFlow, { Scene } from '../components/scene/SceneFlow.jsx';
+import { CHEF_DE_PROJET } from '../data/site.js';
 import { order } from '../components/scene/order.js';
-import ClosingCta from '../components/ClosingCta.jsx';
-import './pages.css';
 import './Equipe.css';
 
-function ChefDeProjet() {
+// Sections de l'équipe, affichées sur la page Découvrir ÉBËNA (dans un SceneFlow, qui anime le mur d'arches).
+
+export function ChefDeProjet() {
   const [parcours, vision, ambition] = CHEF_DE_PROJET.paragraphs;
   return (
     <div className="container team-lead">
@@ -76,7 +73,7 @@ function useWallColumns(count) {
 // Une équipe en mur d'arches : les colonnes sont décalées et glissent chacune à sa vitesse au fil du
 // défilement (--q, posé par SceneFlow) ; les portraits sont affichés d'emblée, et leur arche devient
 // rectangle au survol pour montrer toute l'affiche.
-function Team({ eyebrow, title, people }) {
+export function Team({ eyebrow, title, people }) {
   const columns = useWallColumns(people.length);
   return (
     <div className="container team">
@@ -123,64 +120,5 @@ function Team({ eyebrow, title, people }) {
         })}
       </ul>
     </div>
-  );
-}
-
-export default function Equipe() {
-  useDocumentMeta('L’équipe', 'L’équipe du salon ÉBËNA 2027, menée par Boubacar Obeye Thioye, chef de projet événementiel.');
-
-  return (
-    <>
-      <PageHero
-        eyebrow="L’équipe du salon"
-        title={
-          <>
-            Les visages <em className="text-gold">d’ÉBËNA</em>
-          </>
-        }
-        intro="Journalistes, communicants, scénographes, logisticiens, experts du tourisme et du numérique : une équipe engagée pour faire d’ÉBËNA un rendez-vous de référence."
-      />
-
-      <SceneFlow>
-        <Scene id="chef-de-projet">
-          <ChefDeProjet />
-        </Scene>
-        <Scene id="equipe-du-salon" tone="sable" transition="fondu">
-          <Team
-            eyebrow="Équipe du salon"
-            title={
-              <>
-                L’équipe qui fait <em className="text-gold">vivre le salon</em>
-              </>
-            }
-            people={EQUIPE_SALON}
-          />
-        </Scene>
-        <Scene id="equipe-du-projet" transition="fondu">
-          <Team
-            eyebrow="Équipe du projet"
-            title={
-              <>
-                Les forces vives <em className="text-gold">du projet</em>
-              </>
-            }
-            people={EQUIPE_PROJET}
-          />
-        </Scene>
-        <Scene id="rejoindre" tone="soleil" transition="cercle">
-          <ClosingCta
-            eyebrow="Rejoindre l’aventure"
-            title={
-              <>
-                Envie de contribuer à <em className="text-gold">ÉBËNA</em> ?
-              </>
-            }
-            text="Bénévoles, partenaires, médias : écrivez-nous, nous serons ravis d’échanger avec vous."
-            primary={{ to: '/contact?sujet=benevolat', label: 'Nous écrire' }}
-            secondary={{ to: '/exposants', label: 'Devenir exposant' }}
-          />
-        </Scene>
-      </SceneFlow>
-    </>
   );
 }

@@ -1,0 +1,661 @@
+/* Pages alimentées par le back-office : agenda, actualités, article */
+
+/* --- État vide (rien de publié pour l'instant) ------------------------------------------------- */
+.contenu-vide {
+  justify-items: start;
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.contenu-vide > svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  stroke-width: 1.4;
+  color: var(--or-700);
+}
+
+.contenu-vide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Agenda --------------------------------------------------------------------------------------- */
+.agenda {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.agenda__days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.agenda__day {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ebene-900);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.agenda__day span {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.agenda__day small {
+  font-size: var(--text-label);
+  color: var(--text-muted);
+}
+
+.agenda__day:hover {
+  border-color: var(--or-600);
+}
+
+.agenda__day.is-active {
+  border-color: var(--ebene-900);
+  background: var(--ebene-900);
+  color: var(--or-100);
+}
+
+.agenda__day.is-active small {
+  color: var(--or-300);
+}
+
+.agenda__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.agenda__filter {
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ebene-800);
+  font: inherit;
+  font-size: var(--text-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.agenda__filter:hover {
+  border-color: var(--or-600);
+}
+
+.agenda__filter.is-active {
+  border-color: var(--or-600);
+  background: var(--or-100);
+  color: var(--ebene-900);
+}
+
+.agenda__list {
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.agenda__none {
+  color: var(--text-muted);
+}
+
+.agenda-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.agenda-item__time {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.agenda-item__time time {
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ebene-900);
+}
+
+.agenda-item__time small {
+  font-size: var(--text-label);
+  color: var(--text-muted);
+}
+
+.agenda-item__body {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 46rem;
+}
+
+.agenda-item__meta {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--or-700);
+}
+
+.agenda-item__title {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ebene-900);
+}
+
+.agenda-item__people {
+  font-weight: 500;
+  color: var(--ebene-800);
+}
+
+.agenda-item__text {
+  color: var(--text-soft);
+}
+
+.agenda-item__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.agenda-item__place svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.agenda-item__badge {
+  align-self: start;
+  padding: 0.3rem 0.8rem;
+  border: 1px dashed var(--or-600);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--or-700);
+}
+
+@media (max-width: 760px) {
+  .agenda__days {
+    gap: 0.4rem;
+  }
+
+  .agenda__day {
+    padding: 0.8rem 0.75rem;
+    text-align: center;
+  }
+
+  .agenda__day span {
+    font-size: 1rem;
+  }
+
+  .agenda__day small {
+    font-size: 0.72rem;
+  }
+
+  .agenda-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .agenda-item__time {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .agenda-item__body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* --- Actualités ----------------------------------------------------------------------------------- */
+.news-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.news-card__link {
+  display: grid;
+  gap: 1.1rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sable);
+}
+
+.news-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.news-card__media span {
+  font-size: var(--text-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--or-600);
+  opacity: 0.5;
+}
+
+.news-card__link:hover .news-card__media img {
+  transform: scale(1.04);
+}
+
+.news-card__body {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.news-card__meta {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--or-700);
+}
+
+.news-card__title {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ebene-900);
+  transition: color 0.3s;
+}
+
+.news-card__link:hover .news-card__title {
+  color: var(--or-700);
+}
+
+.news-card__link:focus-visible {
+  outline: 2px solid var(--or-600);
+  outline-offset: 6px;
+  border-radius: var(--radius-lg);
+}
+
+.news-card__chapo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--text-soft);
+}
+
+.news-card__more {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.news-card__link:hover .news-card__more {
+  --btn-fg: var(--ebene-900);
+}
+
+@media (max-width: 980px) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Article -------------------------------------------------------------------------------------- */
+.article {
+  padding-top: calc(var(--header-h, 5.5rem) + clamp(1.5rem, 4vw, 3rem));
+}
+
+.article__inner {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.2rem);
+  max-width: 50rem;
+}
+
+.article__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--or-700);
+  text-decoration: none;
+}
+
+.article__back svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.article__back:hover {
+  text-decoration: underline;
+}
+
+.article__head {
+  display: grid;
+  gap: 1rem;
+}
+
+.article__chapo {
+  color: var(--ebene-800);
+}
+
+.article__media {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sable);
+}
+
+.article__media img {
+  width: 100%;
+  height: auto;
+  max-height: min(75vh, 44rem);
+  object-fit: cover;
+}
+
+.article__text h2 {
+  margin-top: 0.8rem;
+  color: var(--ebene-900);
+}
+
+.article__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* --- Galerie d'un article : vidéos puis photos ----------------------------------------------------- */
+.article-galerie {
+  display: grid;
+  gap: 1rem;
+}
+
+.galerie-video__frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--ebene-950);
+}
+
+.galerie-video__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.galerie-video__poster {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  border: 0;
+  background: var(--ebene-950);
+  color: var(--or-100);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.galerie-video__play {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background: var(--or-300);
+  color: var(--ebene-950);
+  transition: transform 0.4s var(--ease);
+}
+
+.galerie-video__play svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: 0.2rem;
+  fill: currentColor;
+}
+
+.galerie-video__poster:hover .galerie-video__play,
+.galerie-video__poster:focus-visible .galerie-video__play {
+  transform: scale(1.08);
+}
+
+.galerie-video__poster:focus-visible {
+  outline: 2px solid var(--or-300);
+  outline-offset: -6px;
+}
+
+.galerie-video__label {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 30rem;
+}
+
+.galerie-video__label strong {
+  font-size: var(--text-h5);
+  font-weight: 500;
+}
+
+.galerie-video__label small {
+  font-size: var(--text-label);
+  color: var(--sable-400);
+}
+
+.galerie-photos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.galerie-photos--1 {
+  grid-template-columns: 1fr;
+}
+
+.galerie-photos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.galerie-photos__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-sable);
+  cursor: zoom-in;
+}
+
+.galerie-photos--1 .galerie-photos__item {
+  aspect-ratio: auto;
+}
+
+.galerie-photos__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.8s var(--ease);
+}
+
+.galerie-photos__item:hover img {
+  transform: scale(1.04);
+}
+
+.galerie-photos__item:focus-visible {
+  outline: 2px solid var(--or-600);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .galerie-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Photo agrandie */
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1rem, 6vw, 5rem);
+  border: 0;
+  background: rgba(20, 8, 4, 0.94);
+  color: var(--or-100);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox__figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lightbox__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.lightbox__figure figcaption {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--sable-400);
+}
+
+.lightbox__count {
+  font-variant-numeric: tabular-nums;
+  color: var(--or-300);
+}
+
+.lightbox__button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(246, 203, 116, 0.3);
+  border-radius: 50%;
+  background: rgba(30, 10, 6, 0.6);
+  color: var(--or-100);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+.lightbox__button:hover,
+.lightbox__button:focus-visible {
+  border-color: var(--or-300);
+  background: rgba(246, 203, 116, 0.15);
+}
+
+.lightbox__button svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.lightbox__close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox__prev,
+.lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__prev {
+  left: 1rem;
+}
+
+.lightbox__next {
+  right: 1rem;
+}
+
+.galerie-video__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ebene-950);
+}
+
+.galerie-video__caption {
+  margin-top: 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Plus de trois dates (avant-programme, after…) : rangée d'onglets qui défile horizontalement */
+.agenda__days--many {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.4rem;
+  scrollbar-width: thin;
+}
+
+.agenda__days--many .agenda__day {
+  flex: 0 0 clamp(11rem, 24%, 15rem);
+  scroll-snap-align: start;
+}

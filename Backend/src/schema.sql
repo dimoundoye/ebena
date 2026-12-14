@@ -116,3 +116,92 @@ CREATE TABLE IF NOT EXISTS journal_donnees (
   created_at  TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS journal_donnees_created_at_idx ON journal_donnees (created_at DESC);
+
+-- --- Contenus gérés depuis le back-office ------------------------------------------------------------
+-- Images envoyées depuis le back-office (déjà redimensionnées et converties en WebP par le navigateur).
+-- Gardées en base : rien à monter ni à sauvegarder en plus de PostgreSQL.
+CREATE TABLE IF NOT EXISTS medias (
+  id         SERIAL PRIMARY KEY,
+  type       VARCHAR(40)  NOT NULL,
+  donnees    BYTEA        NOT NULL,
+  taille     INT          NOT NULL,
+  largeur    INT,
+  hauteur    INT,
+  nom        VARCHAR(200),
+  created_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+-- Agenda : activités du salon, publiées au fil des confirmations
+CREATE TABLE IF NOT EXISTS agenda (
+  id           SERIAL PRIMARY KEY,
+  titre        VARCHAR(200) NOT NULL,
+  jour         DATE         NOT NULL,
+  heure_debut  TIME,
+  heure_fin    TIME,
+  espace       VARCHAR(30),
+  type         VARCHAR(30)  NOT NULL DEFAULT 'autre',
+  lieu         VARCHAR(160),
+  intervenants VARCHAR(400),
+  description  TEXT,
+  statut       VARCHAR(20)  NOT NULL DEFAULT 'provisoire' CHECK (statut IN ('provisoire', 'confirme')),
+  publie       BOOLEAN      NOT NULL DEFAULT false,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS agenda_jour_idx ON agenda (jour, heure_debut);
+
+-- Actualités : visibles sur le site une fois publiées et leur date de publication atteinte
+CREATE TABLE IF NOT EXISTS actualites (
+  id         SERIAL PRIMARY KEY,
+  slug       VARCHAR(120) NOT NULL UNIQUE,
+  titre      VARCHAR(200) NOT NULL,
+  categorie  VARCHAR(30)  NOT NULL DEFAULT 'annonce',
+  chapo      VARCHAR(400),
+  contenu    TEXT         NOT NULL DEFAULT '',
+  image      VARCHAR(300),
+  image_alt  VARCHAR(300),
+  publie     BOOLEAN      NOT NULL DEFAULT false,
+  publie_le  TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  created_at TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS actualites_publie_le_idx ON actualites (publie_le DESC);
+
+-- Partenaires : seuls les partenaires confirmés (publiés) apparaissent sur le site
+CREATE TABLE IF NOT EXISTS partenaires (
+  id         SERIAL PRIMARY KEY,
+  nom        VARCHAR(200) NOT NULL,
+  categorie  VARCHAR(30)  NOT NULL,
+  logo       VARCHAR(300),
+  lien       VARCHAR(300),
+  ordre      INT          NOT NULL DEFAULT 0,
+  publie     BOOLEAN      NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ  NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+-- Contenus de départ déjà insérés (une seule fois : s'ils sont supprimés ensuite, ils ne reviennent pas)
+CREATE TABLE IF NOT EXISTS amorcages (
+  nom     VARCHAR(60) PRIMARY KEY,
+  fait_le TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- La rubrique « Organisations associées » a été retirée du site (2026-12-14)
+DELETE FROM partenaires WHERE categorie = 'associees';
+
+-- Galerie d'une actualité : photos envoyées ({ type: 'image', url, alt }) et vidéos YouTube / Vimeo
+-- ({ type: 'video', fournisseur, id, url, titre }), dans l'ordre d'affichage.
+ALTER TABLE actualites ADD COLUMN IF NOT EXISTS medias JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- Vidéos MP4 envoyées depuis le back-office : le fichier est dans le dossier des envois (UPLOADS_DIR/videos),
+-- la table sert à le retrouver et à le supprimer quand plus aucune actualité ne l'utilise.
+CREATE TABLE IF NOT EXISTS videos (
+  id         SERIAL PRIMARY KEY,
+  fichier    VARCHAR(80)  NOT NULL UNIQUE,
+  taille     BIGINT       NOT NULL,
+  nom        VARCHAR(200),
+  created_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+-- Agenda : type d'activité saisi librement (suggestions dans le back-office), date libre.
+ALTER TABLE agenda ALTER COLUMN type TYPE VARCHAR(80);

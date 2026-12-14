@@ -132,6 +132,20 @@ export default function SceneFlow({ children }) {
       else buildObserver.observe(element);
     });
 
+    // Éléments .build ajoutés après coup (contenu chargé depuis l'API, ex. logos des partenaires) :
+    // suivis comme les autres, sinon ils resteraient invisibles.
+    const addedObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) =>
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          const builds = node.matches('.build') ? [node] : [];
+          builds.push(...node.querySelectorAll('.build'));
+          builds.forEach((element) => !element.hasAttribute('data-in') && buildObserver.observe(element));
+        })
+      );
+    });
+    addedObserver.observe(root, { childList: true, subtree: true });
+
     const onResize = () => update(true);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', onResize);
@@ -143,6 +157,7 @@ export default function SceneFlow({ children }) {
       sectionObserver.disconnect();
       itemObserver.disconnect();
       buildObserver.disconnect();
+      addedObserver.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', onResize);
       delete root.dataset.ready;

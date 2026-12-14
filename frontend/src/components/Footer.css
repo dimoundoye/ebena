@@ -97,7 +97,14 @@
 }
 
 @media (max-width: 600px) {
+  /* Le salon et Participer côte à côte ; la marque et le contact sur toute la largeur */
   .site-footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+  }
+
+  .site-footer__grid > :first-child,
+  .site-footer__grid > :last-child {
+    grid-column: 1 / -1;
   }
 }

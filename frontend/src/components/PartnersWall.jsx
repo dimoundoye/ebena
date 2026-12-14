@@ -1,37 +1,46 @@
-import { PARTENAIRES } from '../data/site.js';
+import { CATEGORIES_PARTENAIRE } from '../data/site.js';
 import Reveal from './Reveal.jsx';
 import './PartnersWall.css';
 
-const GROUP_TITLES = {
-  institutions: 'Institutions',
-  partenaires: 'Partenaires et médias',
-};
+// Un logo, cliquable s'il a un site web
+function Logo({ partner }) {
+  const image = <img src={partner.logo} alt={partner.nom} loading="lazy" />;
+  return partner.lien ? (
+    <a href={partner.lien} target="_blank" rel="noreferrer" aria-label={`${partner.nom} (nouvel onglet)`}>
+      {image}
+    </a>
+  ) : (
+    image
+  );
+}
 
 function Logos({ items }) {
   return (
     <ul className="partners__grid">
       {items.map((partner, index) => (
-        <Reveal as="li" key={partner.slug} className="partners__item" delay={(index % 6) * 0.05}>
-          <img src={`/images/partenaires/${partner.slug}.webp`} alt={partner.name} loading="lazy" />
+        <Reveal as="li" key={partner.id} className="partners__item" delay={(index % 6) * 0.05}>
+          <Logo partner={partner} />
         </Reveal>
       ))}
     </ul>
   );
 }
 
-// Mur de logos : une seule grille continue, ou des groupes titrés (page Partenaires).
-export default function PartnersWall({ groups = ['institutions', 'partenaires'], titles = false }) {
-  if (!titles) {
-    return <Logos items={groups.flatMap((group) => PARTENAIRES[group])} />;
-  }
+// Mur de logos par catégorie (page Partenaires). `items` : partenaires publiés (voir usePartenaires) ;
+// seuls ceux qui ont un logo y figurent.
+export default function PartnersWall({ items, groups = ['institutions', 'partenaires'] }) {
   return (
     <div className="partners">
-      {groups.map((group) => (
-        <div key={group}>
-          <h3 className="partners__title">{GROUP_TITLES[group]}</h3>
-          <Logos items={PARTENAIRES[group]} />
-        </div>
-      ))}
+      {groups.map((group) => {
+        const logos = items.filter((item) => item.categorie === group && item.logo);
+        if (!logos.length) return null;
+        return (
+          <div key={group}>
+            <h2 className="partners__title">{CATEGORIES_PARTENAIRE[group]}</h2>
+            <Logos items={logos} />
+          </div>
+        );
+      })}
     </div>
   );
 }

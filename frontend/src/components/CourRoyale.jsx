@@ -1,22 +1,30 @@
-import { Crown } from 'lucide-react';
 import { COUR_ROYALE, SCENE } from '../data/site.js';
 import Button from './Button.jsx';
 import Icon from './Icon.jsx';
 import { order } from './scene/order.js';
 import './CourRoyale.css';
 
-// La Cour Royale de Maam, sur fond bordeaux. `full` : texte complet (page Programme),
+// La Cour Royale de Maam, sur fond bordeaux, avec le rendu de La Penderie de Maam. `full` : texte complet (page Programme),
 // sinon un résumé et un lien vers le programme (accueil).
 export default function CourRoyale({ full = false }) {
   const projet = SCENE.projets[0];
   return (
     <div className="container s-cour">
-      <div className="s-cour__crest build" style={order(0)} aria-hidden="true">
-        <div className="s-cour__arch">
-          <Crown />
-          <span className="s-cour__maison">{COUR_ROYALE.maison}</span>
-        </div>
-      </div>
+      {/* La Penderie de Maam, modélisée dans Blender (design/blender/penderie.py) */}
+      <figure className="s-cour__crest build" style={order(0)}>
+        <img
+          className="s-cour__penderie"
+          src="/images/cour-royale/penderie.webp"
+          srcSet="/images/cour-royale/penderie-600.webp 600w, /images/cour-royale/penderie.webp 1000w"
+          sizes="(max-width: 900px) 86vw, 38vw"
+          alt={`${COUR_ROYALE.maison} : une armoire royale couronnée, ouverte sur des boubous brodés d’or`}
+          width="1000"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption className="s-cour__maison">{COUR_ROYALE.maison}</figcaption>
+      </figure>
       <div className="s-cour__text">
         <p className="scene-kicker build" style={order(1)}>
           <Icon name={projet.icon} /> {projet.kicker} · {COUR_ROYALE.artiste}
@@ -39,7 +47,7 @@ export default function CourRoyale({ full = false }) {
           </p>
         )}
         {!full && (
-          <Button to="/programme#cour-royale" variant="link" className="build" style={order(2)}>
+          <Button to="/pavillons#cour-royale" variant="link" className="build" style={order(2)}>
             Découvrir l’exposition
           </Button>
         )}

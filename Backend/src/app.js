@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const config = require('./config');
 const publicRoutes = require('./routes/public');
 const adminRoutes = require('./routes/admin');
+const contenus = require('./routes/contenus');
 
 const app = express();
 
@@ -14,10 +15,15 @@ app.use(helmet());
 if (config.corsOrigins.length) {
   app.use(cors({ origin: config.corsOrigins, credentials: true }));
 }
-app.use(express.json({ limit: '20kb' }));
+// Les formulaires restent limités à 20 ko ; le texte d'une actualité peut être plus long.
+const jsonFormulaires = express.json({ limit: '20kb' });
+const jsonContenus = express.json({ limit: '200kb' });
+const CONTENUS = /^\/api\/admin\/(actualites|agenda|partenaires)(\/|$)/;
+app.use((req, res, next) => (CONTENUS.test(req.path) ? jsonContenus : jsonFormulaires)(req, res, next));
 app.use(cookieParser());
 
 app.use('/api', publicRoutes);
+app.use('/api', contenus.publicRouter);
 app.use('/api/admin', adminRoutes);
 
 app.use('/api', (req, res) => {

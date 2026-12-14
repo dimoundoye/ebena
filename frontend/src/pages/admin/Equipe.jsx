@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, KeyRound, Send, Trash2, UserPlus } from 'lucide-react';
+import { Check, Copy, Eye, EyeOff, KeyRound, RefreshCw, Send, Trash2, UserPlus } from 'lucide-react';
 import Button from '../../components/Button.jsx';
-import { formatDate, formatDay, PageHead, useAdminApi } from './shared.jsx';
+import { formatDate, formatDay, PageHead, useAdmin, useAdminApi } from './shared.jsx';
 
 const STATUT_COMPTE = {
   actif: { label: 'Actif', className: 'status--confirme' },
@@ -49,11 +49,20 @@ function LienManuel({ lien }) {
   );
 }
 
+// Mot de passe provisoire lisible (sans caractères ambigus comme l/1 ou O/0), 14 caractères
+function genererMotDePasse() {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const values = crypto.getRandomValues(new Uint32Array(14));
+  return Array.from(values, (value) => alphabet[value % alphabet.length]).join('');
+}
+
 function InviteForm({ onglets, onInvited }) {
   const request = useAdminApi();
   const [email, setEmail] = useState('');
   const [nom, setNom] = useState('');
   const [choix, setChoix] = useState([]);
+  const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -64,11 +73,13 @@ function InviteForm({ onglets, onInvited }) {
     setErrors({});
     setMessage('');
     try {
-      const result = await request('/admin/equipe', { method: 'POST', body: { email, nom, onglets: choix } });
+      const result = await request('/admin/equipe', { method: 'POST', body: { email, nom, onglets: choix, password } });
       onInvited(result);
       setEmail('');
       setNom('');
       setChoix([]);
+      setPassword('');
+      setVisible(false);
     } catch (err) {
       setErrors(err.errors || {});
       setMessage(err.message);
@@ -80,9 +91,9 @@ function InviteForm({ onglets, onInvited }) {
   return (
     <form className="admin-panel invite-form" onSubmit={submit} noValidate>
       <div>
-        <h2 className="admin-panel__title">Inviter un collaborateur</h2>
+        <h2 className="admin-panel__title">Ajouter un collaborateur</h2>
         <p className="admin-panel__intro">
-          La personne reçoit un e-mail avec un lien personnel pour choisir son mot de passe. Elle ne verra que les onglets cochés, en plus de la vue d’ensemble.
+          Choisissez son e-mail et un mot de passe provisoire, puis transmettez-les-lui (le mot de passe n’est pas envoyé par e-mail). Il pourra le changer depuis « Mon mot de passe ». Il ne verra que les onglets cochés, en plus de la vue d’ensemble.
         </p>
       </div>
       {message && !Object.keys(errors).length && <p className="field__error">{message}</p>}
@@ -99,6 +110,40 @@ function InviteForm({ onglets, onInvited }) {
           <input className="input" type="text" value={nom} onChange={(event) => setNom(event.target.value)} autoComplete="off" />
           {errors.nom && <span className="field__error">{errors.nom}</span>}
         </label>
+        <div className={`field ${errors.password ? 'has-error' : ''}`}>
+          <label className="field__label" htmlFor="invite-password">
+            Mot de passe provisoire
+          </label>
+          <div className="password-field">
+            <input
+              id="invite-password"
+              className="input"
+              type={visible ? 'text' : 'password'}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="new-password"
+              minLength={10}
+              required
+            />
+            <button type="button" className="admin-icon-button" onClick={() => setVisible((value) => !value)} aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}>
+              {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="admin-icon-button"
+              onClick={() => {
+                setPassword(genererMotDePasse());
+                setVisible(true);
+              }}
+              aria-label="Générer un mot de passe"
+              title="Générer un mot de passe"
+            >
+              <RefreshCw aria-hidden="true" />
+            </button>
+          </div>
+          <span className="field__hint">10 caractères minimum. Le bouton ↻ en propose un.</span>
+          {errors.password && <span className="field__error">{errors.password}</span>}
+        </div>
       </div>
       <fieldset className="field invite-form__onglets">
         <legend className="field__label">Onglets visibles</legend>
@@ -106,8 +151,8 @@ function InviteForm({ onglets, onInvited }) {
         {errors.onglets && <span className="field__error">{errors.onglets}</span>}
       </fieldset>
       <div>
-        <Button type="submit" icon={Send} disabled={submitting || !email}>
-          {submitting ? 'Envoi…' : 'Envoyer l’invitation'}
+        <Button type="submit" icon={UserPlus} disabled={submitting || !email || password.length < 10}>
+          {submitting ? 'Création…' : 'Créer le compte'}
         </Button>
       </div>
     </form>
@@ -119,6 +164,8 @@ function Membre({ item, onglets, onChange, onRemove, onLien }) {
   const [saving, setSaving] = useState(false);
   const statut = STATUT_COMPTE[item.statut];
   const principal = item.role === 'principal';
+  const { admin } = useAdmin();
+  const moi = admin?.email === item.email;
 
   const setOnglets = async (value) => {
     onChange({ ...item, onglets: value });
@@ -152,12 +199,20 @@ function Membre({ item, onglets, onChange, onRemove, onLien }) {
       </p>
       {principal ? (
         <p className="membre__meta">Accès à tous les onglets et à la gestion de l’équipe.</p>
-      ) : (
+      ) : null}
+      {moi && (
+        <div className="message__actions">
+          <Button to="/admin/compte#mot-de-passe" variant="ghost" size="sm" icon={KeyRound}>
+            Changer mon mot de passe
+          </Button>
+        </div>
+      )}
+      {principal || moi ? null : (
         <>
           <OngletsChips onglets={onglets} value={item.onglets} onChange={setOnglets} name={`onglets-${item.id}`} />
           <div className="message__actions">
             <Button variant="ghost" size="sm" icon={item.statut === 'actif' ? KeyRound : Send} onClick={onLien}>
-              {item.statut === 'actif' ? 'Envoyer un lien de nouveau mot de passe' : 'Renvoyer l’invitation'}
+              {item.statut === 'actif' ? 'Lien de nouveau mot de passe' : 'Renvoyer l’invitation'}
             </Button>
             <button type="button" className="admin-icon-button" onClick={onRemove} aria-label={`Retirer l’accès de ${item.email}`}>
               <Trash2 aria-hidden="true" />
@@ -215,7 +270,11 @@ export default function Equipe() {
       />
 
       {lien &&
-        (lien.envoye ? (
+        (lien.cree ? (
+          <p className="alert alert--success" role="status">
+            <UserPlus aria-hidden="true" /> Compte créé pour {lien.email}. Transmettez-lui son mot de passe : il pourra le changer depuis « Mon mot de passe ».
+          </p>
+        ) : lien.envoye ? (
           <p className="alert alert--success" role="status">
             <UserPlus aria-hidden="true" /> E-mail envoyé à {lien.email}.
           </p>
@@ -229,7 +288,7 @@ export default function Equipe() {
         onglets={state.onglets}
         onInvited={(result) => {
           setState((current) => ({ ...current, items: [...current.items, result.item] }));
-          afterEnvoi(result, result.item.email);
+          setLien({ email: result.item.email, cree: true });
         }}
       />
 

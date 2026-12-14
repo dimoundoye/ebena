@@ -1,10 +1,12 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import Salon from './pages/Salon.jsx';
-import Programme from './pages/Programme.jsx';
-import Equipe from './pages/Equipe.jsx';
+import Decouvrir from './pages/Decouvrir.jsx';
+import Pavillons from './pages/Pavillons.jsx';
+import Agenda from './pages/Agenda.jsx';
+import Actualites from './pages/Actualites.jsx';
+import Article from './pages/Article.jsx';
 import Exposants from './pages/Exposants.jsx';
 import Partenaires from './pages/Partenaires.jsx';
 import Inscription from './pages/Inscription.jsx';
@@ -23,9 +25,15 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="le-salon" element={<Salon />} />
-        <Route path="programme" element={<Programme />} />
-        <Route path="equipe" element={<Equipe />} />
+        <Route path="decouvrir" element={<Decouvrir />} />
+        <Route path="pavillons" element={<Pavillons />} />
+        <Route path="agenda" element={<Agenda />} />
+        <Route path="actualites" element={<Actualites />} />
+        <Route path="actualites/:slug" element={<Article />} />
+        {/* Anciennes adresses (liens déjà partagés) */}
+        <Route path="le-salon" element={<Navigate to="/decouvrir" replace />} />
+        <Route path="equipe" element={<Navigate to="/decouvrir#equipe" replace />} />
+        <Route path="programme" element={<Navigate to="/pavillons" replace />} />
         <Route path="exposants" element={<Exposants />} />
         <Route path="partenaires" element={<Partenaires />} />
         <Route path="inscription" element={<Inscription />} />

@@ -97,7 +97,7 @@ export default function Inscription() {
                   <Button icon={CalendarPlus} onClick={() => downloadEventIcs(result?.reference)}>
                     Ajouter à mon agenda
                   </Button>
-                  <Button to="/programme" variant="ghost">
+                  <Button to="/pavillons" variant="ghost">
                     Découvrir le programme
                   </Button>
                 </div>

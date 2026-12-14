@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import {
   BENIN,
   CHIFFRES,
   EVENT,
   EXPOSITIONS,
+  LEADERS,
   MANIFESTE,
   PACKS,
   PARRAIN,
-  PARTENAIRES,
+  PAVILLONS,
   SCENE,
-  VOYAGE,
   formatPrix,
+  pavillonImage,
+  pavillonSrcSet,
 } from '../../data/site.js';
 import Button from '../../components/Button.jsx';
 import Countdown from '../../components/Countdown.jsx';
@@ -19,9 +22,10 @@ import TramLine from '../../components/TramLine.jsx';
 import { CowriePair } from '../../components/Cowrie.jsx';
 import { order } from '../../components/scene/order.js';
 import { srcSet } from '../../lib/images.js';
-import PavillonsStory from './PavillonsStory.jsx';
-import LeadersCarousel from '../../components/LeadersCarousel.jsx';
+import { usePartenaires } from '../../lib/useContenu.js';
 
+// Pourquoi ÉBËNA : l'histoire du mot et l'imaginaire visé, en une seule section ; le manifeste
+// complet est sur la page Découvrir ÉBËNA.
 export function Pourquoi() {
   return (
     <div className="container s-pourquoi">
@@ -42,40 +46,17 @@ export function Pourquoi() {
         <p className="s-pourquoi__paragraph build" style={order(1)}>
           {MANIFESTE.paragraphs[0]}
         </p>
-        <Button to="/le-salon" variant="link" className="build" style={order(2)}>
+        <div className="s-pourquoi__shift build" style={order(2)}>
+          <p className="s-pourquoi__label">Vers un imaginaire de</p>
+          <ul className="s-pourquoi__to">
+            {MANIFESTE.to.map((word) => (
+              <li key={word}>{word}</li>
+            ))}
+          </ul>
+        </div>
+        <Button to="/decouvrir#manifeste" variant="link" className="build" style={order(3)}>
           Lire le manifeste
         </Button>
-      </div>
-    </div>
-  );
-}
-
-export function Imaginaire() {
-  return (
-    <div className="container s-imaginaire">
-      <div className="s-imaginaire__head">
-        <p className="eyebrow build" style={order(0)}>
-          {MANIFESTE.title}
-        </p>
-        <h2 className="scene-title build" style={order(1)}>
-          Un acte de <em className="text-gold">réappropriation</em>
-        </h2>
-        <p className="lead build" style={order(2)}>
-          {MANIFESTE.paragraphs[1]}
-        </p>
-      </div>
-
-      <div className="s-imaginaire__shift">
-        <p className="s-imaginaire__label build" style={order(0)}>
-          Vers un imaginaire de
-        </p>
-        <ul className="s-imaginaire__to">
-          {MANIFESTE.to.map((word, index) => (
-            <li key={word} className="build" style={order(1 + index * 1.5)}>
-              {word}
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );
@@ -116,6 +97,7 @@ export function Chiffres() {
   );
 }
 
+// Les six pavillons en aperçu : chaque carte mène à son pavillon sur la page Pavillons.
 export function Pavillons() {
   return (
     <div className="container s-pavillons">
@@ -132,88 +114,125 @@ export function Pavillons() {
           {EXPOSITIONS.intro}
         </p>
       </div>
-      <PavillonsStory />
-      <p className="s-pavillons__ambition build" style={order(0)}>
-        {EXPOSITIONS.ambition}
-      </p>
+      <ul className="s-pav-grid">
+        {PAVILLONS.map((pavillon, index) => (
+          <li key={pavillon.slug} className="build" style={order(1 + index * 0.5)}>
+            <Link to={`/pavillons#${pavillon.slug}`} className="s-pav-card">
+              <img
+                className="s-pav-card__house"
+                src={pavillonImage(pavillon.slug)}
+                srcSet={pavillonSrcSet(pavillon.slug)}
+                sizes="(max-width: 640px) 40vw, (max-width: 1000px) 30vw, 220px"
+                alt=""
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="s-pav-card__num">Pavillon {pavillon.numero}</span>
+              <span className="s-pav-card__title">{pavillon.short}</span>
+              <span className="s-pav-card__quote">« {pavillon.quote} »</span>
+              <ArrowUpRight className="s-pav-card__arrow" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Button to="/pavillons" variant="link" className="build" style={order(0)}>
+        Le programme des pavillons
+      </Button>
     </div>
   );
 }
 
+// Le Voyage : les trois collections, stations d'une ligne de tramway ; le tram avance au fil du
+// défilement et allume chaque station à son passage (TramLine).
 export function Voyage() {
   const projet = SCENE.projets[1];
   return (
     <div className="container s-voyage">
-      <div className="s-voyage__head">
+      <div className="s-pavillons__head">
         <p className="scene-kicker build" style={order(0)}>
           <Icon name={projet.icon} /> {projet.kicker}
         </p>
-        <h2 className="scene-title build" style={order(1)}>
-          {projet.title}
-        </h2>
-        <p className="scene-quote build" style={order(2)}>
-          « {projet.quote} »
-        </p>
+        <div className="s-voyage__title">
+          <h2 className="scene-title build" style={order(1)}>
+            {projet.title}
+          </h2>
+          <p className="scene-quote build" style={order(2)}>
+            « {projet.quote} »
+          </p>
+        </div>
         <p className="lead build" style={order(3)}>
-          {VOYAGE.outro}
+          {projet.excerpt}
         </p>
       </div>
-
       <TramLine />
 
-      <Button to="/programme#voyage" variant="link" className="build" style={order(0)}>
+      <Button to="/pavillons#voyage" variant="link" className="build" style={order(0)}>
         Le parcours en détail
       </Button>
     </div>
   );
 }
 
+// La Méthode des Leaders, en résumé : les affiches donnent déjà nom, fonction et pays de chaque
+// intervenant (repris dans le texte alternatif) ; le cycle complet est sur la page Pavillons.
 export function Leaders() {
+  const projet = SCENE.projets[2];
   return (
     <div className="container s-leaders">
-      <LeadersCarousel />
+      <div className="s-pavillons__head">
+        <p className="scene-kicker build" style={order(0)}>
+          <Icon name={projet.icon} /> {projet.kicker}
+        </p>
+        <div className="s-voyage__title">
+          <h2 className="scene-title build" style={order(1)}>
+            {projet.title}
+          </h2>
+          <p className="scene-quote build" style={order(2)}>
+            « {projet.quote} »
+          </p>
+        </div>
+        <p className="lead build" style={order(3)}>
+          {projet.excerpt}
+        </p>
+      </div>
+      <ul className="s-leaders__posters build" style={order(1)}>
+        {LEADERS.map((leader) => (
+          <li key={leader.slug}>
+            <Link to="/pavillons#leaders" className="s-leaders__poster">
+              <img
+                src={`/images/leaders/${leader.slug}-480.webp`}
+                srcSet={srcSet(`/images/leaders/${leader.slug}.webp`, 615, [160, 480])}
+                sizes="(max-width: 640px) 46vw, (max-width: 1000px) 30vw, 200px"
+                alt={`${leader.name}, ${leader.role} (${leader.pays})`}
+                width="615"
+                height="922"
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Button to="/pavillons#leaders" variant="link" className="build" style={order(0)}>
+        Le cycle en détail
+      </Button>
     </div>
   );
 }
 
+// Le Bénin, pays invité d'honneur, et son parrain, Claudy Siar, dans une même section.
 export function Benin() {
   return (
     <div className="container s-benin">
-      <div className="s-benin__visual build" style={order(0)} aria-hidden="true">
-        <div className="s-benin__flag">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-      <div className="s-benin__text">
-        <p className="eyebrow build" style={order(1)}>
-          Pays invité d’honneur
-        </p>
-        <h2 className="scene-title build" style={order(2)}>
-          Le Bénin <em className="text-gold">en lumières</em>, l’Afrique en mouvement
-        </h2>
-        <p className="lead build" style={order(3)}>
-          {BENIN.text}
-        </p>
-        <Button to="/le-salon#benin" variant="link" className="build" style={order(4)}>
-          Le Bénin à ÉBËNA
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-export function Parrain() {
-  return (
-    <div className="container s-parrain">
       <figure className="s-parrain__photo build" style={order(0)}>
         <div className="arch-frame">
           <div className="arch">
             <img
               src="/images/parrain-claudy-siar.webp"
               srcSet={srcSet('/images/parrain-claudy-siar.webp', 768, [480])}
-              sizes="(max-width: 900px) 80vw, min(47vh, 420px)"
+              sizes="(max-width: 900px) 70vw, min(47vh, 400px)"
               alt={`${PARRAIN.name}, parrain d’ÉBËNA 2027`}
               width="768"
               height="1004"
@@ -222,86 +241,88 @@ export function Parrain() {
             />
           </div>
         </div>
+        <span className="s-benin__badge" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </figure>
-      <div className="s-parrain__text">
-        <h2 className="eyebrow build" style={order(1)}>
-          {PARRAIN.title}
+      <div className="s-benin__text">
+        <p className="eyebrow build" style={order(1)}>
+          Pays invité d’honneur
+        </p>
+        <h2 className="scene-title build" style={order(2)}>
+          Le Bénin <em className="text-gold">en lumières</em>, l’Afrique en mouvement
         </h2>
-        <blockquote className="s-parrain__quote build" style={order(2)}>
-          <p>« {PARRAIN.quote} »</p>
+        <p className="s-benin__lead build" style={order(3)}>
+          {BENIN.text}
+        </p>
+        <blockquote className="s-benin__parrain build" style={order(4)}>
+          <p className="s-benin__parrain-label">{PARRAIN.title}</p>
+          <p className="s-benin__quote">« {PARRAIN.quote} »</p>
+          <footer>
+            <strong>{PARRAIN.name}</strong>, {PARRAIN.role.charAt(0).toLowerCase() + PARRAIN.role.slice(1)}
+          </footer>
         </blockquote>
-        <p className="s-parrain__name build" style={order(3)}>
-          {PARRAIN.name}
-        </p>
-        <p className="s-parrain__role build" style={order(4)}>
-          {PARRAIN.role}
-        </p>
-        <p className="s-parrain__about build" style={order(5)}>
-          {PARRAIN.paragraphs[0]}
-        </p>
-        <Button to="/le-salon#parrain" variant="link" className="build" style={order(6)}>
-          Lire le mot du parrain
-        </Button>
+        <div className="s-benin__links build" style={order(5)}>
+          <Button to="/decouvrir#benin" variant="link">
+            Le Bénin à ÉBËNA
+          </Button>
+          <Button to="/decouvrir#parrain" variant="link">
+            Lire le mot du parrain
+          </Button>
+        </div>
       </div>
     </div>
   );
 }
 
+// Espaces insécables : « 18 m² » ou « 600 € HT » ne se coupent pas en fin de ligne
+const insecable = (text) => text.replace(/ /g, '\u00a0');
+
+// Exposants : un bandeau qui résume les formules ; le détail des packs est sur la page Exposants.
 export function Exposer() {
+  const prixMin = Math.min(...PACKS.map((pack) => pack.prix));
   return (
-    <div className="container s-exposer">
-      <div className="s-exposer__head">
-        <p className="eyebrow build" style={order(0)}>
-          Exposants et sponsors
-        </p>
-        <h2 className="scene-title build" style={order(1)}>
-          Devenez partenaire <em className="text-gold">de l’excellence</em>
-        </h2>
-        <p className="lead build" style={order(2)}>
-          Choisissez le niveau de visibilité qui correspond à vos ambitions.
-        </p>
+    <div className="container">
+      <div className="s-exposer">
+        <div className="s-exposer__text">
+          <p className="eyebrow build" style={order(0)}>
+            Exposants et sponsors
+          </p>
+          <h2 className="scene-title build" style={order(1)}>
+            Exposez à <em className="text-gold">ÉBËNA</em>
+          </h2>
+          <p className="lead build" style={order(2)}>
+            Trois formules de stand, de {insecable(PACKS[0].surface)} à {insecable(PACKS[PACKS.length - 1].surface)}, à
+            partir de {insecable(`${formatPrix(prixMin)} HT`)} : visibilité, networking et rencontres professionnelles pendant trois jours.
+          </p>
+        </div>
+        <ul className="s-exposer__packs build" style={order(3)}>
+          {PACKS.map((pack) => (
+            <li key={pack.id} className={`s-exposer__pack s-exposer__pack--${pack.id}`}>
+              <span className="s-exposer__pack-name">{pack.name}</span>
+              <span className="s-exposer__pack-meta">
+                {pack.surface} · {formatPrix(pack.prix)} HT
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="s-exposer__actions build" style={order(4)}>
+          <Button to="/exposants">Voir les formules</Button>
+          <Button to="/contact?sujet=partenariat" variant="ghost">
+            Devenir partenaire
+          </Button>
+        </div>
       </div>
-      <ul className="s-packs">
-        {PACKS.map((pack, index) => (
-          <li key={pack.id} className={`s-pack s-pack--${pack.id} build`} style={order(1 + index)}>
-            <p className="s-pack__name">
-              <span>Pack</span> {pack.name}
-            </p>
-            <p className="s-pack__price">
-              {formatPrix(pack.prix)} <small>HT</small>
-            </p>
-            <p className="s-pack__surface">Stand de {pack.surface}</p>
-            <ul className="s-pack__features">
-              {pack.features.map((feature) => (
-                <li key={feature.title}>
-                  <Icon name={feature.icon} />
-                  <span>
-                    <strong>{feature.title}</strong> {feature.detail}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="s-pack__accroche">{pack.accroche}</p>
-            <Button
-              to={`/exposants?pack=${pack.id}#reservation`}
-              variant={pack.featured ? 'gold' : 'ghost'}
-              size="sm"
-              className="s-pack__cta"
-            >
-              Réserver <span className="sr-only">le pack {pack.name}</span>
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <Button to="/exposants" variant="link" className="build" style={order(0)}>
-        Comparer les formules
-      </Button>
     </div>
   );
 }
 
+// Aperçu des partenaires (gérés depuis le back-office) ; la page Partenaires les présente par catégorie.
 export function Partenaires() {
-  const logos = [...PARTENAIRES.institutions, ...PARTENAIRES.partenaires];
+  const { items } = usePartenaires();
+  const logos = items.filter((item) => item.logo);
   return (
     <div className="container s-partenaires">
       <div className="s-partenaires__head">
@@ -314,8 +335,8 @@ export function Partenaires() {
       </div>
       <ul className="s-logos">
         {logos.map((partner, index) => (
-          <li key={partner.slug} className="s-logos__item build" style={order(index * 0.5)}>
-            <img src={`/images/partenaires/${partner.slug}.webp`} alt={partner.name} loading="lazy" decoding="async" />
+          <li key={partner.id} className="s-logos__item build" style={order(index * 0.5)}>
+            <img src={partner.logo} alt={partner.nom} loading="lazy" decoding="async" />
           </li>
         ))}
       </ul>

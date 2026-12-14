@@ -4,9 +4,7 @@
 
 /* Mises en page à deux colonnes */
 .s-pourquoi,
-.s-imaginaire,
-.s-benin,
-.s-parrain {
+.s-benin {
   display: grid;
   gap: clamp(2rem, 6vw, 6rem);
   align-items: center;
@@ -14,9 +12,7 @@
 
 .s-pourquoi__intro,
 .s-pourquoi__text,
-.s-imaginaire__head,
-.s-benin__text,
-.s-parrain__text {
+.s-benin__text {
   display: grid;
   justify-items: start;
   gap: 1.15rem;
@@ -57,19 +53,12 @@
   color: var(--text-soft);
 }
 
-/* --- D'un imaginaire à l'autre ---------------------------------------------------- */
-
-.s-imaginaire {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-
-.s-imaginaire__shift {
+.s-pourquoi__shift {
   display: grid;
-  justify-items: start;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
-.s-imaginaire__label {
+.s-pourquoi__label {
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--tracking-label);
@@ -77,27 +66,29 @@
   color: var(--or-700);
 }
 
-.s-imaginaire__to {
-  display: grid;
+.s-pourquoi__to {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.3rem;
   list-style: none;
 }
 
-.s-imaginaire__to li {
+.s-pourquoi__to li {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.6rem;
   font-family: var(--font-display);
-  font-size: var(--text-h2);
+  font-size: var(--text-h4);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.2;
   color: var(--ebene-900);
 }
 
-.s-imaginaire__to li::before {
+.s-pourquoi__to li::before {
   content: '';
   flex: none;
-  width: 0.16em;
-  height: 0.16em;
+  width: 0.22em;
+  height: 0.22em;
   background: var(--or-500);
   transform: rotate(45deg);
 }
@@ -178,7 +169,12 @@
   }
 }
 
-/* --- Les six pavillons ------------------------------------------------------------------ */
+/* --- Les six pavillons : six cartes qui mènent à la page Programme ------------------------ */
+
+.s-pavillons {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
 
 .s-pavillons__head {
   display: grid;
@@ -187,222 +183,178 @@
   align-items: end;
 }
 
-.s-pavillons__head .eyebrow {
+.s-pavillons__head > :is(.eyebrow, .scene-kicker) {
   grid-column: 1 / -1;
 }
 
-.s-pavillons__ambition {
-  max-width: 820px;
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-  font-family: var(--font-display);
-  font-size: var(--text-h4);
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--ebene-800);
+.s-pavillons > .btn--link {
+  justify-self: center;
 }
 
-.pav-story {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2.5rem, 7vw, 7rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-
-/* La porte reste à l'écran pendant qu'on lit les pavillons */
-.pav-story__visual {
-  position: sticky;
-  top: calc(var(--header-h) + 3vh);
-  align-self: start;
-  display: grid;
-  justify-items: center;
-  gap: 1.2rem;
-}
-
-/* La maison du pavillon actif ; les autres attendent, superposées, et se relaient en fondu */
-.pav-story__houses {
-  display: grid;
-  width: min(100%, 62vh, 560px);
-  aspect-ratio: 1;
-}
-
-.pav-story__house {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transform: translateY(1.2rem) scale(0.97);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.9s var(--ease-out);
-}
-
-.pav-story__house.is-active {
-  opacity: 1;
-  transform: none;
-}
-
-/* Compteur 01 → 06 qui défile comme un compteur mécanique */
-.pav-story__counter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.pav-story__digits {
-  display: block;
-  height: 1em;
-  overflow: hidden;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.pav-story__digits {
-  font-size: var(--text-figure);
-  color: transparent;
-  -webkit-text-stroke: 1px var(--or-600);
-}
-
-.pav-story__roll {
-  display: grid;
-  transform: translateY(calc(var(--f, 0) * -1em));
-  transition: transform 0.9s var(--ease-out);
-}
-
-.pav-story__roll span {
-  height: 1em;
-  line-height: 1;
-}
-
-.pav-story__total {
-  font-size: var(--text-body);
-  color: var(--text-muted);
-}
-
-.pav-story__items {
+.s-pav-grid {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
 }
 
-.pav-story__item {
+.s-pav-grid > li {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 0.85rem;
-  min-height: 52vh;
-  padding-block: 2rem;
-  opacity: 0.3;
-  transition: opacity 0.6s var(--ease);
 }
 
-.pav-story__item.is-active {
-  opacity: 1;
+.s-pav-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.6rem clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 251, 244, 0.55);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
 }
 
-.pav-story__mini {
-  display: none;
+/* La maison a du vide autour de son socle : les marges négatives le rattrapent */
+.s-pav-card__house {
+  justify-self: center;
+  width: min(78%, 15rem);
+  height: auto;
+  margin: -0.4rem 0 -1rem;
+  transition: transform 0.4s;
 }
 
-.pav-story__title {
-  font-size: var(--text-h3);
-  line-height: 1.05;
+.s-pav-card__num {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--or-700);
 }
 
-.pav-story__excerpt {
-  max-width: 34rem;
-  font-size: var(--text-body);
-  line-height: 1.75;
+.s-pav-card__title {
+  padding-right: 2.4rem;
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ebene-900);
+}
+
+.s-pav-card__quote {
+  padding-right: 2.6rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--text-soft);
 }
 
-/* --- Le Voyage ------------------------------------------------------------------------- */
+.s-pav-card__arrow {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--or-700);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
 
-.s-voyage {
+@media (hover: hover) {
+  .s-pav-card:hover {
+    background: var(--ivoire-50);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-4px);
+  }
+
+  .s-pav-card:hover .s-pav-card__house {
+    transform: scale(1.04);
+  }
+
+  .s-pav-card:hover .s-pav-card__arrow {
+    background: var(--ebene-900);
+    color: var(--ivoire-100);
+  }
+}
+
+.s-pav-card:focus-visible {
+  outline: 2px solid var(--or-500);
+  outline-offset: 3px;
+}
+
+/* --- Le Voyage (la ligne de tram est dans components/TramLine.css) ------------------------------------- */
+
+.s-voyage,
+.s-leaders {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 4.5rem);
+  gap: clamp(2rem, 4vw, 3rem);
 }
 
-.s-voyage__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem clamp(2rem, 5vw, 5rem);
-  align-items: end;
-}
-
-.s-voyage__head > :not(.lead) {
-  grid-column: 1;
-}
-
-.s-voyage__head .lead {
-  grid-column: 2;
-  grid-row: 2 / span 2;
-}
-
-.s-voyage > .btn--link {
+.s-voyage > .btn--link,
+.s-leaders > .btn--link {
   justify-self: start;
 }
 
-/* --- Le Bénin ---------------------------------------------------------------------------- */
+.s-voyage__title {
+  display: grid;
+  gap: 0.8rem;
+}
+
+/* --- La Méthode des Leaders : en résumé, les affiches parlent d'elles-mêmes -------------------- */
+
+.s-leaders__posters {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+.s-leaders__poster {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 48px -26px rgba(0, 0, 0, 0.8);
+  transition: transform 0.4s;
+}
+
+.s-leaders__poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) {
+  .s-leaders__poster:hover {
+    transform: translateY(-6px);
+  }
+}
+
+.s-leaders__poster:focus-visible {
+  outline: 2px solid var(--or-300);
+  outline-offset: 3px;
+}
+
+/* --- Le Bénin, pays invité d'honneur, et son parrain ----------------------------------------- */
 
 .s-benin {
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-}
-
-.s-benin__visual {
-  display: grid;
-  justify-items: center;
-  padding: 12px;
-}
-
-/* Drapeau stylisé dans une arche : vert à la hampe, jaune et rouge au battant, avec un léger
-   modelé de lumière */
-.s-benin__flag {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  grid-template-rows: 1fr 1fr;
-  height: min(58vh, 500px);
-  aspect-ratio: 3 / 4.2;
-  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-photo);
-}
-
-.s-benin__flag::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.12) 100%);
-}
-
-.s-benin__flag span:nth-child(1) {
-  grid-row: 1 / 3;
-  background: #008751;
-}
-
-.s-benin__flag span:nth-child(2) {
-  background: #fcd116;
-}
-
-.s-benin__flag span:nth-child(3) {
-  background: #e8112d;
-}
-
-/* --- Le parrain ------------------------------------------------------------------------- */
-
-.s-parrain {
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
 }
 
 .s-parrain__photo {
+  position: relative;
   justify-self: center;
   margin: 14px;
 }
 
 .s-parrain__photo .arch {
-  height: min(62vh, 560px);
+  height: min(60vh, 540px);
   aspect-ratio: 3 / 4;
   box-shadow: var(--shadow-photo);
 }
@@ -411,208 +363,145 @@
   object-position: 50% 15%;
 }
 
-.s-parrain__quote {
-  margin: 0;
+/* Pastille aux couleurs du Bénin, sur le bord de l'arche (la photo a sa légende en bas) */
+.s-benin__badge {
+  position: absolute;
+  top: 18%;
+  right: -10px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: 1fr 1fr;
+  width: clamp(58px, 6vw, 76px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid var(--ivoire-50);
+  border-radius: 50%;
+  box-shadow: var(--shadow-card);
 }
 
-.s-parrain__quote p {
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--ebene-900);
+.s-benin__badge span:nth-child(1) {
+  grid-row: 1 / 3;
+  background: #008751;
 }
 
-.s-parrain__name {
-  margin-top: 0.3rem;
-  font-family: var(--font-display);
-  font-size: var(--text-h4);
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--or-700);
+.s-benin__badge span:nth-child(2) {
+  background: #fcd116;
 }
 
-.s-parrain__role {
-  max-width: 30rem;
-  margin-top: -0.5rem;
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--text-muted);
+.s-benin__badge span:nth-child(3) {
+  background: #e8112d;
 }
 
-.s-parrain__about {
-  max-width: 34rem;
+.s-benin__lead {
+  max-width: 40rem;
   font-size: var(--text-body);
   line-height: 1.75;
   color: var(--text-soft);
 }
 
-/* --- Exposants -------------------------------------------------------------------------- */
+.s-benin__parrain {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 40rem;
+  margin: 0.3rem 0 0;
+  padding: 1.1rem 1.4rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--surface-sable);
+}
+
+.s-benin__parrain-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--or-700);
+}
+
+.s-benin__quote {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--ebene-900);
+}
+
+.s-benin__parrain footer {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.s-benin__parrain strong {
+  color: var(--or-700);
+}
+
+.s-benin__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+}
+
+/* --- Exposants : un bandeau, le détail des packs est sur la page Exposants --------------------- */
 
 .s-exposer {
   display: grid;
-  gap: clamp(2rem, 5vw, 3.2rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas:
+    'text packs'
+    'actions packs';
+  gap: 1.6rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
 }
 
-.s-exposer__head {
+.s-exposer__text {
+  grid-area: text;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 1.15rem clamp(2rem, 5vw, 5rem);
-  align-items: end;
+  justify-items: start;
+  gap: 1.15rem;
 }
 
-.s-exposer__head .eyebrow {
-  grid-column: 1 / -1;
-}
-
-.s-exposer > .btn--link {
-  justify-self: center;
-}
-
-.s-packs {
+.s-exposer__packs {
+  grid-area: packs;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.6rem);
-}
-
-.s-pack {
-  --metal: linear-gradient(120deg, #a29d96 0%, #d8d4cd 55%, #f3f1ed 100%);
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.5rem;
-  padding: 2rem 1.6rem 1.8rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: #fffcf7;
-  box-shadow: var(--shadow-card);
-  text-align: center;
-}
-
-/* Le pack mis en avant passe en panneau ébène, comme une carte « recommandée » */
-.s-pack--gold {
-  --metal: var(--gold);
-  border-color: transparent;
-  background: var(--surface-ebene);
-  color: rgba(245, 227, 198, 0.82);
-  box-shadow:
-    0 2px 6px rgba(30, 10, 6, 0.15),
-    0 44px 70px -36px rgba(30, 10, 6, 0.7);
-}
-
-.s-pack--platinum {
-  --metal: linear-gradient(120deg, #aea595 0%, #e2dcd2 55%, #faf7f2 100%);
-}
-
-/* Nom du pack en pastille métallique */
-.s-pack__name {
-  margin-bottom: 0.4rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 999px;
-  background: var(--metal);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 6px 14px -8px rgba(49, 21, 2, 0.45);
-  font-size: var(--text-label);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--ebene-950);
-}
-
-.s-pack__name span {
-  font-weight: 400;
-}
-
-.s-pack__price {
-  font-family: var(--font-display);
-  font-size: var(--text-figure);
-  font-weight: 600;
-  line-height: 1.05;
-  font-variant-numeric: lining-nums;
-  color: var(--ebene-900);
-}
-
-.s-pack__price small {
-  font-size: 0.45em;
-  font-weight: 600;
-  color: var(--or-700);
-}
-
-.s-pack__surface {
-  font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--or-700);
-}
-
-.s-pack__features {
-  list-style: none;
-  display: grid;
-  gap: 0.65rem;
-  width: 100%;
-  margin-top: 0.8rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-
-.s-pack__features li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.7rem;
-  font-size: var(--text-sm);
-  line-height: 1.45;
-  color: var(--text-soft);
 }
 
-.s-pack__features svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-top: 0.1rem;
-  color: var(--or-600);
+.s-exposer__pack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 1rem 1.3rem;
+  border: 1px solid rgba(246, 203, 116, 0.24);
+  border-radius: var(--radius);
+  background: rgba(255, 240, 210, 0.04);
 }
 
-.s-pack__features strong {
-  font-weight: 600;
-  color: var(--ebene-900);
+.s-exposer__pack--gold {
+  border-color: var(--or-400);
+  background: rgba(246, 203, 116, 0.12);
 }
 
-.s-pack__accroche {
-  margin-top: 0.6rem;
+.s-exposer__pack-name {
   font-family: var(--font-display);
-  font-size: var(--text-lead);
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--ebene-800);
-}
-
-.s-pack__cta {
-  margin-top: 0.6rem;
-}
-
-.s-pack--gold :is(.s-pack__price, .s-pack__features strong) {
-  color: var(--ivoire-100);
-}
-
-.s-pack--gold :is(.s-pack__price small, .s-pack__surface, .s-pack__features svg) {
-  color: var(--or-300);
-}
-
-.s-pack--gold .s-pack__features {
-  border-top-color: rgba(246, 203, 116, 0.18);
-}
-
-.s-pack--gold .s-pack__features li {
-  color: rgba(245, 227, 198, 0.78);
-}
-
-.s-pack--gold .s-pack__accroche {
+  font-size: var(--text-h4);
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--or-200);
+}
+
+.s-exposer__pack-meta {
+  font-size: var(--text-sm);
+  color: rgba(245, 227, 198, 0.82);
+}
+
+.s-exposer__actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
 /* --- Partenaires ------------------------------------------------------------------------- */
@@ -700,68 +589,37 @@
 /* --- Responsive ------------------------------------------------------------------------- */
 
 @media (max-width: 1000px) {
-  /* Pavillons : plus de maison fixe, chaque pavillon a sa petite maison */
-  .pav-story {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  .s-pav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pav-story__visual {
-    display: none;
-  }
-
-  .pav-story__item {
-    align-content: start;
-    min-height: 0;
-    padding-block: 2rem;
-    border-top: 1px solid var(--line);
-    opacity: 1;
-  }
-
-  /* La maison au-dessus du texte (l'image a du vide autour du socle, rattrapé par les marges) */
-  .pav-story__mini {
-    display: block;
-    width: min(72%, 18rem);
-    height: auto;
-    margin: -1.2rem 0 -1.6rem -1rem;
+  .s-leaders__posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
   .s-pourquoi,
-  .s-imaginaire,
   .s-benin,
-  .s-parrain,
-  .s-pavillons__head,
-  .s-voyage__head,
-  .s-exposer__head {
+  .s-pavillons__head {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
   }
 
-  .s-voyage__head .lead {
-    grid-column: 1;
-    grid-row: auto;
+  .s-exposer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'text'
+      'packs'
+      'actions';
   }
 
-  .s-benin__visual,
   .s-parrain__photo {
     justify-self: start;
   }
 
-  .s-benin__flag {
-    height: clamp(180px, 34vh, 300px);
-  }
-
   .s-parrain__photo .arch {
-    height: clamp(240px, 46vh, 420px);
-  }
-
-  .s-packs {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 520px;
-    width: 100%;
-    justify-self: center;
+    height: clamp(240px, 42vh, 380px);
   }
 
   .s-logos {
@@ -781,29 +639,60 @@
     font-size: clamp(2.2rem, 10vw, 3rem);
   }
 
-  .s-imaginaire__to {
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    column-gap: 1.1rem;
+  /* Deux colonnes de petites cartes : la maison, le numéro et le nom suffisent */
+  .s-pav-card {
+    padding: 0.4rem 0.8rem 0.9rem;
+    border-radius: var(--radius);
   }
 
-  /* Deux mots par ligne, à l'intérieur du panneau même sur un petit téléphone */
-  .s-imaginaire__to li {
-    gap: 0.6rem;
-    font-size: clamp(1.45rem, 7.4vw, 2.6rem);
+  .s-pav-card__house {
+    width: 92%;
+    margin: -0.3rem 0 -0.7rem;
+  }
+
+  .s-pav-card__num {
+    font-size: 0.72rem;
+  }
+
+  .s-pav-card__title {
+    padding-right: 0;
+    font-size: 1.08rem;
+  }
+
+  .s-pav-card__quote,
+  .s-pav-card__arrow {
+    display: none;
+  }
+
+  /* Les affiches défilent à l'horizontale */
+  .s-leaders__posters {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 58%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter, 1.25rem) * -1);
+    padding: 0.4rem var(--gutter, 1.25rem) 1.6rem;
+    scrollbar-width: none;
+  }
+
+  .s-leaders__posters > li {
+    scroll-snap-align: start;
+  }
+
+  .s-exposer__actions .btn,
+  .s-rdv__actions {
+    width: 100%;
+  }
+
+  .s-exposer__actions .btn,
+  .s-rdv__actions .btn {
+    flex: 1 1 100%;
   }
 
   .s-logos__item {
     height: 72px;
     padding: 0.5rem;
     border-radius: var(--radius-sm);
-  }
-
-  .s-rdv__actions {
-    width: 100%;
-  }
-
-  .s-rdv__actions .btn {
-    flex: 1 1 100%;
   }
 }

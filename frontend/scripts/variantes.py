@@ -20,6 +20,7 @@ IMAGES = Path(__file__).resolve().parent.parent / 'public' / 'images'
 VARIANTES = {
     'leaders/*.webp': (160, 480),
     'pavillons/*.webp': (600,),
+    'cour-royale/*.webp': (600,),
     'parrain-claudy-siar.webp': (480,),
     'logo-ebena.webp': (640,),
 }

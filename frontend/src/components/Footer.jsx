@@ -16,7 +16,7 @@ export default function Footer() {
         <nav aria-label="Le salon">
           <p className="site-footer__title">Le salon</p>
           <ul>
-            {NAV.slice(0, 3).map((item) => (
+            {NAV.slice(0, 4).map((item) => (
               <li key={item.to}>
                 <Link to={item.to}>{item.label}</Link>
               </li>
@@ -31,7 +31,7 @@ export default function Footer() {
           <p className="site-footer__title">Participer</p>
           <ul>
             <li>
-              <Link to="/inscription">S’inscrire en tant que visiteur</Link>
+              <Link to="/inscription">Inscription visiteur</Link>
             </li>
             <li>
               <Link to="/exposants">Réserver un stand</Link>

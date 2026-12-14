@@ -38,9 +38,10 @@ export const SOCIALS = [
 ];
 
 export const NAV = [
-  { to: '/le-salon', label: 'Le salon' },
-  { to: '/programme', label: 'Programme' },
-  { to: '/equipe', label: 'L’équipe' },
+  { to: '/decouvrir', label: 'Découvrir ÉBËNA' },
+  { to: '/pavillons', label: 'Pavillons' },
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/actualites', label: 'Actualités' },
   { to: '/exposants', label: 'Exposants' },
   { to: '/partenaires', label: 'Partenaires' },
   { to: '/contact', label: 'Contact' },
@@ -124,7 +125,6 @@ export const PAVILLONS = [
     listTitle: 'Le pavillon ambitionne de valoriser :',
     list: [
       'les métiers d’art et l’artisanat d’excellence et de luxe ;',
-      'l’agrobusiness et la transformation des produits agricoles ;',
       'la décoration, le mobilier et le design inspirés des cultures africaines ;',
       'les arts de vivre, entre tradition et modernité ;',
       'les cosmétiques naturels, les parfums et les huiles essentielles ;',
@@ -232,7 +232,7 @@ export const COUR_ROYALE = {
   maison: 'La Penderie de Maam',
   paragraphs: [
     'Dans le cadre de sa première édition, ÉBËNA aura l’honneur d’accueillir la créatrice sénégalaise Maguette Gueye, fondatrice de La Penderie de Maam, maison de mémoire consacrée à la reconstitution et à la transmission de l’héritage vestimentaire du Sénégal.',
-    'Son projet, La Cour Royale de Maam, est une exposition immersive qui propose une plongée dans l’histoire et les imaginaires du Sénégal à travers le vêtement.',
+    'Avec La Cour Royale de Maam, Maguette Gueye propose une exposition immersive : une plongée dans l’histoire et les imaginaires du Sénégal à travers le vêtement.',
     'Inspirée du langage cinématographique, la scénographie donne corps à des figures historiques et sociales et invite le visiteur à découvrir le vêtement autrement : non plus comme un simple objet de mode, mais comme un langage, un marqueur de statut, un récit et une mémoire vivante.',
   ],
   // Reprise du dernier paragraphe, présentée en liste sur la diapositive d'accueil
@@ -385,6 +385,7 @@ export const PACKS = [
   },
 ];
 
+// Partenaires de départ : le site les affiche tant que l'API (gérée depuis le back-office) ne répond pas.
 export const PARTENAIRES = {
   institutions: [
     { slug: 'nantes-metropole', name: 'Nantes Métropole' },
@@ -400,13 +401,6 @@ export const PARTENAIRES = {
     { slug: 'maison-de-l-afrique', name: 'La Maison de l’Afrique à Nantes' },
     { slug: 'festival-3-continents', name: 'Festival des 3 Continents' },
     { slug: 'simandou-2040', name: 'Programme Simandou 2040' },
-  ],
-  associees: [
-    'Association La Coque Nomade Fraternité',
-    'Yiidi Events',
-    'Urbain Mood Nantes',
-    'La Maison de l’Afrique à Nantes',
-    'La Maison des Ivoiriens à Nantes',
   ],
 };
 
@@ -458,5 +452,43 @@ export const SUJETS = [
   { value: 'benevolat', label: 'Bénévolat' },
   { value: 'autre', label: 'Autre' },
 ];
+
+// --- Contenus gérés depuis le back-office (identiques au Backend) -----------------
+export const ESPACES = {
+  memoire: 'Mémoires et histoires africaines',
+  artisanat: 'Artisanat, design et mode',
+  numerique: 'Innovation numérique',
+  musique: 'Marché de la musique',
+  agroalimentaire: 'Agroalimentaire',
+  business: 'Africa Business Meeting',
+  scene: 'La Scène ÉBËNA',
+  salon: 'Tout le salon',
+};
+
+export const TYPES_ACTIVITE = {
+  conference: 'Conférence / talk',
+  table_ronde: 'Table ronde',
+  showcase: 'Concert / showcase',
+  defile: 'Défilé',
+  atelier: 'Atelier',
+  projection: 'Projection',
+  rencontre: 'Rencontre professionnelle',
+  exposition: 'Exposition',
+  autre: 'Autre',
+};
+
+export const CATEGORIES_ACTUALITE = {
+  annonce: 'Annonce',
+  programmation: 'Programmation',
+  portrait: 'Portrait',
+  coulisses: 'Coulisses',
+  pratique: 'Infos pratiques',
+  presse: 'Presse',
+};
+
+export const CATEGORIES_PARTENAIRE = {
+  institutions: 'Institutions',
+  partenaires: 'Partenaires et médias',
+};
 
 export const formatPrix = (prix) => `${prix.toLocaleString('fr-FR')} €`;

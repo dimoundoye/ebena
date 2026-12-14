@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { KeyRound, Save } from 'lucide-react';
 import Button from '../../components/Button.jsx';
 import { PageHead, useAdmin, useAdminApi } from './shared.jsx';
@@ -50,6 +51,16 @@ export default function Compte() {
   const [nom, setNom] = useState(admin.nom || '');
   const [actuel, setActuel] = useState('');
   const [nouveau, setNouveau] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const location = useLocation();
+  const passwordRef = useRef(null);
+
+  // Arrivée depuis « Mon mot de passe » : le formulaire est amené à l'écran et son premier champ activé.
+  useEffect(() => {
+    if (location.hash !== '#mot-de-passe' || !passwordRef.current) return;
+    passwordRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    passwordRef.current.querySelector('input:not([hidden])')?.focus({ preventScroll: true });
+  }, [location.hash, location.key]);
 
   const profil = useForm(async () => {
     const data = await request('/admin/me', { method: 'PATCH', body: { nom } });
@@ -58,9 +69,16 @@ export default function Compte() {
   });
 
   const motDePasse = useForm(async () => {
+    if (nouveau !== confirmation) {
+      throw Object.assign(new Error('Les deux mots de passe ne correspondent pas.'), { errors: { confirmation: 'Les deux saisies ne correspondent pas.' } });
+    }
+    if (nouveau === actuel) {
+      throw Object.assign(new Error('Choisissez un mot de passe différent.'), { errors: { nouveau: 'Le nouveau mot de passe doit être différent de l’actuel.' } });
+    }
     await request('/admin/me/mot-de-passe', { method: 'POST', body: { actuel, nouveau } });
     setActuel('');
     setNouveau('');
+    setConfirmation('');
     return 'Mot de passe modifié. Vos autres sessions ouvertes ont été fermées.';
   });
 
@@ -87,7 +105,7 @@ export default function Compte() {
             </Button>
           </div>
         </form>
-        <form className="admin-panel" onSubmit={motDePasse.onSubmit} noValidate>
+        <form className="admin-panel" id="mot-de-passe" ref={passwordRef} onSubmit={motDePasse.onSubmit} noValidate>
           <h2 className="admin-panel__title">Mot de passe</h2>
           <p className="admin-panel__intro">10 caractères minimum. Les autres appareils connectés à votre compte seront déconnectés.</p>
           <input type="email" value={admin.email} autoComplete="username" readOnly hidden />
@@ -108,9 +126,17 @@ export default function Compte() {
             autoComplete="new-password"
             minLength={10}
           />
+          <Field
+            label="Confirmer le nouveau mot de passe"
+            type="password"
+            value={confirmation}
+            onChange={(event) => setConfirmation(event.target.value)}
+            error={motDePasse.errors.confirmation}
+            autoComplete="new-password"
+          />
           <FormMessage message={motDePasse.message} />
           <div>
-            <Button type="submit" size="sm" icon={KeyRound} disabled={motDePasse.submitting || !actuel || nouveau.length < 10}>
+            <Button type="submit" size="sm" icon={KeyRound} disabled={motDePasse.submitting || !actuel || nouveau.length < 10 || !confirmation}>
               Changer le mot de passe
             </Button>
           </div>

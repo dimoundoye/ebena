@@ -222,7 +222,7 @@ export default function LeadersCarousel({ heading = true }) {
           </button>
         </div>
 
-        <Button to="/programme#leaders" variant="link" className="build" style={order(4)}>
+        <Button to="/pavillons#leaders" variant="link" className="build" style={order(4)}>
           Le cycle en détail
         </Button>
       </div>

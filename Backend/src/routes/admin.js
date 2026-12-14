@@ -17,6 +17,7 @@ const {
 const { sendMail, isMailConfigured } = require('../mailer');
 const emails = require('../emails');
 const { toCsv, maskEmail } = require('../utils');
+const contenus = require('./contenus');
 const {
   validate,
   loginSchema,
@@ -455,16 +456,18 @@ equipe.post('/', async (req, res) => {
   const { data, errors } = validate(invitationSchema, req.body);
   if (errors) return res.status(400).json({ message: 'Certains champs sont à corriger.', errors });
 
+  // Compte actif tout de suite avec le mot de passe choisi par l'administrateur, qui le transmet lui-même
+  // (jamais envoyé par e-mail). Le collaborateur peut le changer dans « Mon mot de passe ».
+  const hash = await bcrypt.hash(data.password, 12);
   const { rows } = await pool.query(
-    `INSERT INTO admins (email, nom, role, onglets, invited_by) VALUES ($1, $2, 'collaborateur', $3, $4)
-     ON CONFLICT (email) DO NOTHING RETURNING id, email, nom, onglets`,
-    [data.email, data.nom, data.onglets, req.admin.id]
+    `INSERT INTO admins (email, nom, role, onglets, invited_by, password_hash) VALUES ($1, $2, 'collaborateur', $3, $4, $5)
+     ON CONFLICT (email) DO NOTHING RETURNING id`,
+    [data.email, data.nom, data.onglets, req.admin.id, hash]
   );
   if (!rows[0]) {
     return res.status(409).json({ message: 'Cette adresse a déjà un compte.', errors: { email: 'Cette adresse a déjà un compte.' } });
   }
-  const envoi = await sendInvitation(rows[0], req.admin, false);
-  res.status(201).json({ item: await loadMember(rows[0].id), ...envoi });
+  res.status(201).json({ item: await loadMember(rows[0].id), cree: true });
 });
 
 equipe.patch('/:id', async (req, res) => {
@@ -629,5 +632,8 @@ donnees.get('/journal', async (req, res) => {
 });
 
 router.use('/donnees', donnees);
+
+// Agenda, actualités, partenaires et images du site
+router.use(contenus.adminRouter);
 
 module.exports = router;

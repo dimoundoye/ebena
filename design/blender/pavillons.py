@@ -723,4 +723,6 @@ def main():
         bpy.ops.render.render(write_still=True)
         print(f'{slug} : rendu en {time.time() - start:.0f} s -> {scene.render.filepath}')
 
-main()
+# Importable sans rien construire (design/blender/penderie.py reprend ses outils)
+if __name__ == '__main__':
+    main()

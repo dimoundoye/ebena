@@ -33,8 +33,9 @@ function Introduction() {
       <div className="prog-intro__note build" style={order(3)}>
         <CalendarClock aria-hidden="true" />
         <p>
-          <strong>Programme détaillé jour par jour</strong> : horaires, intervenants et showcases seront publiés à
-          l’approche du salon. <Link to="/inscription">Inscrivez-vous</Link> pour le recevoir en avant-première.
+          <strong>Programme détaillé jour par jour</strong> : horaires, intervenants et showcases sont publiés dans{' '}
+          <Link to="/agenda">l’agenda</Link> au fil des confirmations. <Link to="/inscription">Inscrivez-vous</Link> pour le recevoir en
+          avant-première.
         </p>
       </div>
     </div>
@@ -110,9 +111,9 @@ function Methode() {
   );
 }
 
-export default function Programme() {
+export default function Pavillons() {
   useDocumentMeta(
-    'Programme',
+    'Les pavillons',
     'Les six pavillons thématiques d’ÉBËNA 2027 et la Scène ÉBËNA : La Cour Royale de Maam, les défilés Le Voyage et La Méthode des Leaders.'
   );
 
@@ -122,7 +123,7 @@ export default function Programme() {
         eyebrow="ÉBËNA 2027"
         title={
           <>
-            Le <em className="text-gold">programme</em>
+            Les <em className="text-gold">pavillons</em> et la scène
           </>
         }
         intro={EXPOSITIONS.intro}

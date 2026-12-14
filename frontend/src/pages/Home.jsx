@@ -4,16 +4,14 @@ import { useDocumentMeta } from '../lib/useDocumentMeta.js';
 import { srcSet } from '../lib/images.js';
 import Button from '../components/Button.jsx';
 import SceneFlow, { Scene } from '../components/scene/SceneFlow.jsx';
-import CourRoyale from '../components/CourRoyale.jsx';
-import SceneProjects from '../components/SceneProjects.jsx';
 import Carrefour from '../components/Carrefour.jsx';
+import SceneProjects from '../components/SceneProjects.jsx';
+import CourRoyale from '../components/CourRoyale.jsx';
 import {
   Benin,
   Chiffres,
   Exposer,
-  Imaginaire,
   Leaders,
-  Parrain,
   Partenaires,
   Pavillons,
   Pourquoi,
@@ -95,8 +93,8 @@ function Hero() {
   );
 }
 
-// Après le hero, la page défile normalement ; chaque section arrive avec sa propre transition
-// (balayage, porte en arche, rideau, cercle doré…) qui avance au rythme du défilement.
+// Après le hero, la page défile normalement. L'accueil donne un aperçu de chaque partie du salon
+// et renvoie vers sa page pour le détail (Pavillons, Découvrir ÉBËNA, Exposants).
 export default function Home() {
   useDocumentMeta(
     null,
@@ -107,11 +105,8 @@ export default function Home() {
     <>
       <Hero />
       <SceneFlow>
-        <Scene id="pourquoi">
+        <Scene id="pourquoi" tone="sable" transition="fondu">
           <Pourquoi />
-        </Scene>
-        <Scene id="imaginaire" tone="sable" transition="fondu">
-          <Imaginaire />
         </Scene>
         <Scene id="en-chiffres" transition="fondu">
           <Chiffres />
@@ -137,13 +132,10 @@ export default function Home() {
         <Scene id="benin" transition="fondu">
           <Benin />
         </Scene>
-        <Scene id="parrain" tone="sable" transition="fondu">
-          <Parrain />
-        </Scene>
-        <Scene id="exposants" transition="fondu">
+        <Scene id="exposants" tone="ebene" transition="fondu">
           <Exposer />
         </Scene>
-        <Scene id="partenaires" tone="sable" transition="fondu">
+        <Scene id="partenaires" transition="fondu">
           <Partenaires />
         </Scene>
         <Scene id="rendez-vous" tone="soleil" transition="cercle">

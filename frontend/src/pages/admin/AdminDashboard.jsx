@@ -2,8 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
+  CalendarDays,
   CircleCheck,
   ExternalLink,
+  KeyRound,
+  FileText,
+  Handshake,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -46,6 +50,9 @@ import {
 import Demandes from './Demandes.jsx';
 import Equipe from './Equipe.jsx';
 import Donnees from './Donnees.jsx';
+import Agenda from './Agenda.jsx';
+import Actualites from './Actualites.jsx';
+import Partenaires from './Partenaires.jsx';
 import Compte from './Compte.jsx';
 import './admin.css';
 
@@ -710,6 +717,9 @@ const NAV = [
   { to: '/admin/reservations', label: 'Demandes de stand', icon: Store, onglet: 'reservations' },
   { to: '/admin/inscriptions', label: 'Inscriptions', icon: Users, onglet: 'inscriptions' },
   { to: '/admin/newsletter', label: 'Newsletter', icon: Newspaper, onglet: 'newsletter' },
+  { to: '/admin/agenda', label: 'Agenda', icon: CalendarDays, onglet: 'agenda' },
+  { to: '/admin/actualites', label: 'Actualités', icon: FileText, onglet: 'actualites' },
+  { to: '/admin/partenaires', label: 'Partenaires', icon: Handshake, onglet: 'partenaires' },
   { to: '/admin/donnees', label: 'Données personnelles', icon: ShieldCheck, onglet: 'donnees' },
   { to: '/admin/equipe', label: 'Équipe', icon: UserCog, principal: true },
 ];
@@ -719,6 +729,9 @@ const PAGES = [
   { path: 'reservations', element: <Reservations />, onglet: 'reservations' },
   { path: 'inscriptions', element: <Inscriptions />, onglet: 'inscriptions' },
   { path: 'newsletter', element: <Newsletter />, onglet: 'newsletter' },
+  { path: 'agenda', element: <Agenda />, onglet: 'agenda' },
+  { path: 'actualites', element: <Actualites />, onglet: 'actualites' },
+  { path: 'partenaires', element: <Partenaires />, onglet: 'partenaires' },
   { path: 'donnees', element: <Donnees />, onglet: 'donnees' },
   { path: 'equipe', element: <Equipe />, principal: true },
 ];
@@ -856,6 +869,9 @@ export default function AdminDashboard() {
             <a href="/" target="_blank" rel="noreferrer" className="admin-nav__link" data-label="Voir le site">
               <ExternalLink aria-hidden="true" /> {text('Voir le site')}
             </a>
+            <Link to="/admin/compte#mot-de-passe" className="admin-nav__link" data-label="Mon mot de passe">
+              <KeyRound aria-hidden="true" /> {text('Mon mot de passe')}
+            </Link>
             <NavLink to="/admin/compte" className={({ isActive }) => `admin-user ${isActive ? 'is-active' : ''}`} data-label="Mon compte">
               <span className="admin-user__avatar" aria-hidden="true">
                 {initials}

@@ -607,13 +607,13 @@ cite {
 }
 
 /* Sur les fonds sombres : pilule ivoire, contour et liens dorés */
-:is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold, .s-pack--gold) .btn--dark {
+:is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold) .btn--dark {
   --btn-bg: var(--ivoire-100);
   --btn-fg: var(--ebene-900);
   --btn-fill: #fff;
 }
 
-:is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold, .s-pack--gold) .btn--ghost {
+:is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold) .btn--ghost {
   --btn-fg: var(--ivoire-100);
   --btn-fill: var(--ivoire-100);
   --btn-border: rgba(246, 203, 116, 0.35);
@@ -628,7 +628,7 @@ cite {
 }
 
 @media (hover: hover) {
-  :is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold, .s-pack--gold) .btn--ghost:hover {
+  :is(.scene--ebene, .scene--bordeaux, .site-footer, .pack-card--gold) .btn--ghost:hover {
     --btn-fg: var(--ebene-900);
     border-color: var(--ivoire-100);
   }

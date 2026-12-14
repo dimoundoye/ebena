@@ -71,36 +71,20 @@
 
 .salon-benin {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
 }
 
-/* Grand drapeau vertical stylisé : vert, jaune, rouge */
-.salon-benin__flag {
+.salon-benin__head {
   display: grid;
-  grid-template-rows: 2fr 1.5fr 1.5fr;
-  width: 14px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  gap: 1rem;
 }
 
-.salon-benin__flag span:nth-child(1) {
-  background: #008751;
-}
-
-.salon-benin__flag span:nth-child(2) {
-  background: #fcd116;
-}
-
-.salon-benin__flag span:nth-child(3) {
-  background: #e8112d;
-}
-
-.salon-benin__text {
-  display: grid;
-  gap: 1.4rem;
-  max-width: 900px;
+@media (max-width: 900px) {
+  .salon-benin {
+    grid-template-columns: 1fr;
+  }
 }
 
 .salon-parrain__photo {
@@ -132,33 +116,12 @@
   text-align: center;
 }
 
-.salon-porteurs__list {
-  list-style: none;
+.salon-porteurs__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 1.8rem;
-  max-width: 860px;
-  margin-bottom: 1rem;
-  font-family: var(--font-display);
-  font-size: var(--text-h4);
-  font-weight: 500;
-  color: var(--ebene-900);
-}
-
-.salon-porteurs__list li {
-  position: relative;
-}
-
-.salon-porteurs__list li + li::before {
-  content: '';
-  position: absolute;
-  left: -1rem;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--or-500);
+  align-items: center;
+  gap: 0.8rem 1.6rem;
 }
 
 @media (max-width: 900px) {

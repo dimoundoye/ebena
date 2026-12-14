@@ -71,6 +71,47 @@ const ONGLETS = {
   demandes: 'Demandes (contact)',
   newsletter: 'Newsletter',
   donnees: 'Données personnelles',
+  agenda: 'Agenda',
+  actualites: 'Actualités',
+  partenaires: 'Partenaires',
+};
+
+// --- Contenus gérés depuis le back-office (agenda, actualités, partenaires) ---
+// Garder synchronisé avec frontend/src/data/site.js.
+
+// Espace où se tient une activité de l'agenda : un pavillon, la scène, ou tout le salon.
+const ESPACES = { ...INTERETS, scene: 'La Scène ÉBËNA', salon: 'Tout le salon' };
+
+const TYPES_ACTIVITE = {
+  conference: 'Conférence / talk',
+  table_ronde: 'Table ronde',
+  showcase: 'Concert / showcase',
+  defile: 'Défilé',
+  atelier: 'Atelier',
+  projection: 'Projection',
+  rencontre: 'Rencontre professionnelle',
+  exposition: 'Exposition',
+  autre: 'Autre',
+};
+
+// Une activité provisoire est affichée avec la mention « à confirmer ».
+const STATUTS_ACTIVITE = {
+  provisoire: 'Provisoire',
+  confirme: 'Confirmé',
+};
+
+const CATEGORIES_ACTUALITE = {
+  annonce: 'Annonce',
+  programmation: 'Programmation',
+  portrait: 'Portrait',
+  coulisses: 'Coulisses',
+  pratique: 'Infos pratiques',
+  presse: 'Presse',
+};
+
+const CATEGORIES_PARTENAIRE = {
+  institutions: 'Institutions',
+  partenaires: 'Partenaires et médias',
 };
 
 // Texte auquel l'abonné a consenti, gardé avec chaque inscription à la newsletter (preuve du consentement).
@@ -80,4 +121,20 @@ const CONSENTEMENTS_NEWSLETTER = {
   site: 'Inscription volontaire à la newsletter d’ÉBËNA depuis le site.',
 };
 
-module.exports = { PACKS, PAVILLONS, INTERETS, PROFILS, JOURS, SUJETS, STATUTS, STATUTS_DEMANDE, ONGLETS, CONSENTEMENTS_NEWSLETTER };
+module.exports = {
+  PACKS,
+  PAVILLONS,
+  INTERETS,
+  PROFILS,
+  JOURS,
+  SUJETS,
+  STATUTS,
+  STATUTS_DEMANDE,
+  ONGLETS,
+  CONSENTEMENTS_NEWSLETTER,
+  ESPACES,
+  TYPES_ACTIVITE,
+  STATUTS_ACTIVITE,
+  CATEGORIES_ACTUALITE,
+  CATEGORIES_PARTENAIRE,
+};

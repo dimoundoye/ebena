@@ -44,6 +44,11 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: '${MAIL_FROM:-ÉBËNA 2027 <contacts.ebena@gmail.com>}'
       NOTIFY_TO: ${NOTIFY_TO:-contacts.ebena@gmail.com}
+      UPLOADS_DIR: /app/uploads
+      VIDEO_MAX_MO: ${VIDEO_MAX_MO:-200}
+    # Vidéos MP4 envoyées depuis le back-office : à sauvegarder avec la base
+    volumes:
+      - uploads:/app/uploads
 
   frontend:
     build: ./frontend
@@ -55,3 +60,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

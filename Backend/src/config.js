@@ -48,6 +48,10 @@ module.exports = {
   // Durée de conservation des formulaires (stands, inscriptions, demandes), à aligner sur les mentions légales.
   // Au-delà, le back-office les signale et propose de les purger. La newsletter est conservée jusqu'à la désinscription.
   conservationMois: Number(env.CONSERVATION_MOIS) || 24,
+  // Dossier des fichiers envoyés depuis le back-office (vidéos MP4) : un volume Docker en production.
+  uploadsDir: path.resolve(env.UPLOADS_DIR || path.join(__dirname, '..', 'uploads')),
+  // Taille maximale d'une vidéo envoyée, en Mo (garder en phase avec client_max_body_size de Nginx)
+  videoMaxMo: Number(env.VIDEO_MAX_MO) || 200,
 
   mail: {
     host: env.SMTP_HOST,

@@ -4,12 +4,45 @@ const bcrypt = require('bcryptjs');
 const pool = require('./db');
 const config = require('./config');
 const { ONGLETS } = require('./constants');
+const { PARTENAIRES_DEPART } = require('./seeds');
+const { purgeOrphanMedias } = require('./routes/contenus');
+const { purgeOrphanVideos } = require('./videos');
 
 async function migrate() {
   const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   await pool.query(schema);
   await seedAdmin();
   await ensurePrincipal();
+  await seedPartenaires();
+  await purgeOrphanMedias();
+  await purgeOrphanVideos();
+}
+
+// Reprend une seule fois les partenaires affichés jusqu'ici sur le site : l'équipe les gère ensuite
+// depuis le back-office (une suppression n'est pas annulée au redémarrage suivant).
+async function seedPartenaires() {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows } = await client.query(`INSERT INTO amorcages (nom) VALUES ('partenaires') ON CONFLICT DO NOTHING RETURNING nom`);
+    if (rows.length) {
+      for (const [index, partenaire] of PARTENAIRES_DEPART.entries()) {
+        await client.query(`INSERT INTO partenaires (nom, categorie, logo, ordre) VALUES ($1, $2, $3, $4)`, [
+          partenaire.nom,
+          partenaire.categorie,
+          partenaire.logo || null,
+          index + 1,
+        ]);
+      }
+      console.info(`[db] ${PARTENAIRES_DEPART.length} partenaires de départ ajoutés.`);
+    }
+    await client.query('COMMIT');
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
 }
 
 // Crée le premier compte admin à partir de ADMIN_EMAIL / ADMIN_PASSWORD si aucun n'existe encore.
